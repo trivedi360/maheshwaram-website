@@ -1,106 +1,61 @@
+# Hotel Maheshwaram Palace — Design Guidelines
 
-# Maheshwaram — Design Guidelines
+## 1. Design direction
+The existing project direction is **Option B — Contemporary Premium**. The client has asked Nikosta to recommend colours and background ("apne hisab se"). Treat the direction as a proposal for client/owner approval, not as final client sign-off.
 
-## 1. Design Direction
-
-Selected design direction: Option B — Contemporary Premium.
-
-The website should communicate:
-- Premium hospitality
-- Comfort
-- Trust
-- Clean presentation
-- Professional service
-- Modern visual design
+The visual experience should communicate hospitality, comfort, trust, clarity and a contemporary premium feel.
 
 Avoid:
 - Overcrowded layouts
-- Excessive gradients
 - Oversaturated colours
+- Excessive gradients
 - Too many animations
-- Unnecessary decorative elements
 - Generic template-like sections
+- Unsupported luxury claims or visual promises
 
-## 2. Visual Style
+## 2. Brand identity
+- Working public name: **Hotel Maheshwaram Palace**.
+- The client wrote "Short name logo"; the exact short name/abbreviation is not supplied.
+- Whether an existing logo is available is unclear in the copied form response.
+- Confirm logo availability and exact wordmark text before designing a final logo.
+- Nikosta may propose a restrained palette, background and typography for approval.
+- Do not invent an approved symbol, slogan or brand story.
 
-Use:
-- Clean layouts
-- Generous whitespace
-- Strong visual hierarchy
-- High-quality authentic property photographs
-- Consistent spacing
-- Clear call-to-action buttons
-- Subtle interactions
-
-## 3. Colours
-
-The final colour palette requires owner approval.
-
-Until approved:
-- Define colours through central design tokens.
+## 3. Colour system
+Until the client approves a visual proposal:
+- Use central design tokens/CSS variables.
+- Propose a restrained, hospitality-appropriate premium palette.
+- Maintain accessible contrast.
 - Avoid scattering hardcoded colours across components.
-- Use a restrained premium colour direction.
-- Maintain sufficient text/background contrast.
+- Document the palette and obtain approval before applying it site-wide.
 
 ## 4. Typography
+- Choose readable typefaces with reliable Latin and Devanagari/Hindi support.
+- Check Hindi glyph rendering, line-height and wrapping.
+- Maintain clear heading hierarchy and comfortable body-text size.
+- Avoid overly decorative fonts for long text.
 
-- Use readable, modern fonts.
-- Maintain consistent font weights.
-- Use clear heading levels.
-- Ensure English and Hindi fonts render correctly.
-- Avoid very small body text.
+## 5. Layout and imagery
+- Mobile-first responsive layout.
+- Generous whitespace and consistent spacing.
+- Clear content hierarchy and section rhythm.
+- Use authentic, client-approved property photographs.
+- Do not use stock/AI imagery as if it depicts the actual property.
+- Optimise image dimensions/formats and provide useful alt text.
 
-Final font selection requires approval.
+## 6. Interactions
+- Clear primary enquiry CTA and restrained secondary actions.
+- Consistent button styles and visible hover/focus/active states.
+- Keyboard-accessible navigation, forms and gallery controls.
+- Subtle motion only; respect reduced-motion preferences.
+- Do not show contact buttons with unapproved numbers or email addresses.
 
-## 5. Layout
+## 7. Responsive validation
+Test small mobile, large mobile, tablet, laptop and desktop. Avoid horizontal overflow, tiny tap targets and layouts that depend on desktop-only hover.
 
-- Mobile-first responsive approach.
-- Consistent content width.
-- Consistent section spacing.
-- Responsive image layouts.
-- Clear separation between sections.
-- Avoid horizontal overflow.
-
-## 6. Images
-
-- Prefer authentic hotel photographs.
-- Optimise image dimensions and formats.
-- Use appropriate alternative text.
-- Maintain consistent image presentation.
-- Do not represent stock images as actual hotel property photographs.
-
-## 7. Buttons and Interactions
-
-- Primary CTA: enquiry/contact.
-- Secondary CTA: explore accommodation or facilities.
-- Use consistent button styles.
-- Provide hover, focus and active states.
-- Ensure keyboard accessibility.
-
-## 8. Responsive Breakpoints
-
-Use breakpoints appropriate to the selected technology stack.
-
-Test:
-- Small mobile
-- Large mobile
-- Tablet
-- Laptop
-- Desktop
-
-Do not rely on a single fixed desktop layout.
-
-## 9. Animation
-
-- Prefer subtle animations.
-- Avoid distracting movement.
-- Respect reduced-motion preferences.
-- Do not compromise performance.
-
-## 10. Design Approval
-
-Before finalising the complete visual system:
-1. Present a homepage design direction.
-2. Obtain owner feedback.
-3. Finalise the design tokens.
-4. Apply the approved design consistently.
+## 8. Approval workflow
+1. Present a homepage visual concept and proposed palette.
+2. Confirm logo availability and wordmark.
+3. Obtain owner/client feedback.
+4. Record approved design tokens.
+5. Apply the approved system consistently.
