@@ -1,40 +1,17 @@
 
-# Maheshwaram — Project Workflow
+# Hotel Maheshwaram Palace — Project Workflow
 
 ## 1. Project Ownership
 
-The project owner controls:
-- Requirements
-- Task approval
-- Design approval
-- Technology decisions
-- Branch management
-- Code review
-- Pull request approval
-- Merge decisions
-- DevOps
-- Hosting
-- Deployment
-- Final release
+Nikosta approves requirements, design, technology decisions, tasks, branches, code reviews, and pull requests. Nikosta alone merges changes and runs production operations, including hosting, DNS, production configuration, deployment, and final release.
 
 ## 2. Agent Workflow
 
-Every task follows this process:
-
-1. Owner describes the requirement.
-2. Prompt Planner analyses the requirement.
-3. Planner identifies the appropriate specialist.
-4. Planner creates a detailed task prompt.
-5. Owner reviews and approves the prompt.
-6. Owner assigns the task to the relevant agent.
-7. Agent inspects the code and documentation.
-8. Agent performs only the assigned work.
-9. Agent runs relevant checks.
-10. Agent submits a completion report.
-11. Owner reviews the work.
-12. QA or another specialist reviews when required.
-13. Owner approves the pull request.
-14. Owner merges the changes.
+1. Nikosta defines the requirement. Use the Prompt Planner to split work and prepare a specialist brief when the task warrants it.
+2. Nikosta approves and assigns the task, including the branch and permitted changes where relevant.
+3. The assigned agent inspects the relevant documentation and implementation, completes the task, runs applicable checks, and submits the completion report.
+4. QA or another specialist reviews when the task requires it. Reviewers send findings to Nikosta, who assigns any follow-up implementation.
+5. Nikosta reviews the work. When repository changes are submitted as a pull request, Nikosta approves and merges it. A read-only task closes through review of its report.
 
 ## 3. Branch Strategy
 
@@ -45,7 +22,7 @@ Every task follows this process:
 
 Use descriptive branch names.
 
-Never develop directly on main.
+Use only the branch assigned by Nikosta. Before the first build task, confirm that the selected branch contains the approved documentation baseline and that the README points to the approved stack and source location. A branch name alone does not establish that baseline. Never develop directly on `main`.
 
 ## 4. Pull Request Rules
 
@@ -58,19 +35,19 @@ Every pull request should include:
 - Known limitations
 - Remaining tasks
 
-The owner reviews and merges pull requests.
+Nikosta reviews, approves, and merges pull requests.
 
 ## 5. Agent Collaboration
 
-- One primary development agent owns implementation for a task.
-- Specialist agents review specific areas.
+- One assigned agent owns implementation for a task.
+- Specialist agents review specific areas and recommend changes. Nikosta alone approves and assigns implementation and fixes.
 - Do not assign overlapping file edits to multiple agents.
-- Share handoff reports between agents.
+- Share the applicable [handoff record](agent-handoffs.md) with Nikosta and the receiving agent.
 - Do not assume that one agent has read another agent's report.
 
 ## 6. Quality Gates
 
-Before approval, consider:
+Select the checks relevant to the task:
 - Functional correctness
 - Responsive behaviour
 - Accessibility
@@ -79,11 +56,11 @@ Before approval, consider:
 - Security
 - Content accuracy
 
+Record the environment and applicable browser, device, and language coverage. For client-facing work, verify content and contact permissions against the facts register, including in metadata and structured data. Record checks that failed, were blocked, or did not apply and include any limitations in the report.
+
 ## 7. Deployment Restrictions
 
-The owner handles deployment and production release.
-
-No agent may access production credentials or deploy independently.
+Nikosta alone operates production and handles deployment and release. Agents may validate assigned work in approved non-production environments. Production access, account administration, credential use, and configuration remain with Nikosta.
 
 ## 8. Task Tracking
 
@@ -97,7 +74,7 @@ Create these files when task tracking is introduced.
 
 A task is complete only when:
 - Acceptance criteria are met.
-- Relevant checks are executed.
-- The agent reports limitations.
+- Relevant checks are executed, or blockers and limitations are documented for Nikosta's decision.
+- The agent submits the shared `AGENTS.md` completion report and any applicable handoff.
 - Owner review is completed.
 - Required approval is received.

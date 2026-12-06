@@ -1,17 +1,15 @@
 # Hotel Maheshwaram Palace — Website Structure
 
 ## 1. Navigation
-Suggested primary navigation:
+Suggested primary navigation for the initial release:
 1. Home
 2. Stay
 3. Facilities
-4. Weddings & Events (only if confirmed)
-5. Meetings & Conferences (only if confirmed)
-6. About
-7. Destination Guide
-8. Gallery
-9. Guest Reviews (only when approved reviews exist)
-10. Contact
+4. About
+5. Destination Guide
+6. Gallery (with approved property photos)
+7. Guest Reviews (with approved genuine content)
+8. Contact
 
 Use a clear mobile navigation and keep the primary enquiry action visible without crowding the header.
 
@@ -19,40 +17,26 @@ Use a clear mobile navigation and keep the primary enquiry action visible withou
 
 ### Home
 - Header with approved wordmark/logo.
-- Hero: property name, concise approved value proposition, authentic property photograph and enquiry CTA.
+- Hero with the property name, concise approved introduction, enquiry action, and authentic property photography when approved images are available.
 - Short introduction to Hotel Maheshwaram Palace.
-- Stay preview: rooms and flats, using verified categories and quantities only.
-- Confirmed facilities preview.
-- Events/conferences preview only if client confirms those services.
-- Authentic gallery preview.
+- Stay preview with four rooms and five fully furnished 2 BHK flats.
+- Confirmed facilities preview. A meeting space reference, if included, leads to Facilities.
+- Gallery preview when approved property photographs are available.
 - Guest review preview only if approved genuine testimonials are supplied.
 - Location preview using verified map pin.
 - Enquiry CTA and footer.
 
 ### Stay / Accommodation
 - Introductory copy.
-- Separate room and flat categories after client supplies category names.
-- For each category, show only confirmed quantity, capacity, bed type, bathroom, AC, Wi-Fi, other facilities, price and photographs.
+- Use Rooms and Flats as the initial groups. Show four rooms and five fully furnished 2 BHK flats.
+- Show a maximum of eight guests per flat. Room occupancy, room categories, rates and availability, bed and bathroom types, and unit-specific facilities are **Pending Client Confirmation**.
 - Clear enquiry CTA; no false live availability or instant-booking promise.
-- Current figures in internal planning: 4 rooms and 5 flats, pending reconfirmation. Do not show the numbers publicly until confirmed.
-- Do not infer flat configuration or furnishing from older project notes.
 
 ### Facilities & Amenities
-- Display only client-confirmed facilities.
-- Organise into useful groups such as in-room, property, dining, transport and guest services only where applicable.
-- State chargeable/complimentary conditions only when verified.
-
-### Weddings & Events
-- Build only if the client confirms events are offered.
-- Explain confirmed event types and services.
-- Use genuine event photographs if supplied.
-- Enquiry fields may include event type, preferred date, estimated attendance and contact details, but do not promise capacity before it is confirmed.
-
-### Meetings & Conferences
-- Build only if confirmed.
-- Describe verified room/venue setup and equipment only.
-- Do not reuse older claims about a small screen or any screen size without fresh client confirmation.
-- Provide an enquiry CTA.
+- Show parking, reception/help desk, kitchen, sofa, refrigerator, lift, food service, and power backup at the confirmed level of detail.
+- Include **Meeting space** as a facility where guests can conduct meetings. Link to an approved enquiry action if helpful.
+- Omit claims about meeting capacity, equipment, setup, or availability. Formal conference, wedding, and event offerings are **Pending Client Confirmation** and outside the initial page plan.
+- Railway station pickup/drop and its terms are **Pending Client Confirmation**. Omit these and other unconfirmed services. Publish hours, charges, and unit-specific details only when confirmed.
 
 ### About
 - Approved property introduction and hospitality story.
@@ -65,31 +49,33 @@ Use a clear mobile navigation and keep the primary enquiry action visible withou
 - Do not promise hotel transport or tour services unless confirmed.
 
 ### Gallery
-- Use client-approved photographs of actual rooms, flats, exterior, dining and event spaces.
+- Use client-approved photographs of the actual property, grouped by what the images show and the property facts support.
 - Do not invent gallery categories or use unrelated stock images as property images.
 - Provide meaningful alt text and optimised image sizes.
 
 ### Guest Reviews
+- Review content, ratings, links, and permissions are **Pending Client Confirmation**.
 - Use genuine, approved testimonials only.
 - Add a Google review CTA only after receiving the correct public review URL.
 - Do not show placeholder ratings or fabricated reviews.
 
 ### Location / Contact
-- Address: Janki Asthan, Riga Road, near Tampo Stand, Sitamarhi, Bihar 843302 (verify spelling).
-- Add map only after receiving exact Google Maps pin.
-- Public phone/WhatsApp/email actions only after client confirms the intended details and permission to publish.
-- Enquiry form routed to an approved recipient.
+- Show Sitamarhi, Bihar, India and link to the [owner-confirmed Google Maps pin](https://maps.app.goo.gl/LKcBwA5hMfRDqbTT9). Verify the directions link and any embed before release. Detailed street address wording is **Pending Client Confirmation**.
+- Label `7779957588` as WhatsApp and link only to WhatsApp. The calling number is **Pending Client Confirmation**. Keep call actions omitted until it is supplied.
+- Use `maheshwaram2026@gmail.com` for email contact. Exclude the historical form email from all public outputs.
+- Enable enquiry form delivery only after Nikosta approves the recipient and routing.
 
 ### FAQ
 - Include only answers supported by client-approved facts/policies.
-- Do not assume check-in is midnight; the submitted 12:00 AM needs clarification.
+- Show check-in at **12:00 PM (noon)** and check-out at **11:00 AM**.
 - Do not invent cancellation, child, pet, visitor, smoking or other policies.
 
 ### Footer
 - Approved property name.
-- Approved contact details.
-- Address and map link after verification.
-- Navigation and social links only when supplied.
+- Approved WhatsApp and official email actions. Omit the call action until the client confirms the calling number.
+- Confirmed city and map link. Add the detailed street address after its wording is verified.
+- Follow the approved website page structure for site navigation links.
+- Include social media links only when the client supplies and confirms their destinations.
 - Privacy notice/policy where required.
 
 ## 3. Reusable components
@@ -104,7 +90,7 @@ Potential components:
 - Gallery grid/lightbox
 - Approved testimonial card
 - Enquiry form
-- Phone/WhatsApp contact action
+- WhatsApp and email contact actions
 - Map/location block
 - FAQ accordion
 - Footer
@@ -113,11 +99,9 @@ Potential components:
 - /
 - /stay
 - /facilities
-- /weddings-events (if confirmed)
-- /meetings-conferences (if confirmed)
 - /about
 - /destination-guide
-- /gallery
+- /gallery (if approved images are available)
 - /guest-reviews (if approved content exists)
 - /contact
 - /faq
@@ -127,5 +111,5 @@ Potential components:
 - Use the final approved property name consistently.
 - Keep English and Hindi content aligned.
 - Use only verified client facts.
-- Keep room inventory/pricing as enquiry information unless a booking engine is separately approved.
+- Direct guests to enquiries about rates and availability. Omit pending facts from page copy, metadata, structured data, and contact components.
 - Ensure every CTA has a working, approved destination.

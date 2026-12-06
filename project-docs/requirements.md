@@ -1,11 +1,11 @@
 # Hotel Maheshwaram Palace Website — Requirements
 
 ## 1. Project overview
-Develop a premium, responsive website for **Hotel Maheshwaram Palace**, located at Janki Asthan, Riga Road, near Tampo Stand, Sitamarhi, Bihar 843302. The address is client-provided and must be verified against an exact Google Maps pin before publication.
+Develop a premium, responsive website for **Hotel Maheshwaram Palace** in Sitamarhi, Bihar, India. Use the owner-confirmed Google Maps link for directions. The public spelling and formatting of the detailed street address are **Pending Client Confirmation**.
 
 The website should introduce the property, present only verified accommodation and facilities, and help visitors send enquiries.
 
-Read `client-discovery-summary.md` and `confirmed-hotel-facts.md` before writing or implementing hotel-specific content.
+Use the [facts register](confirmed-hotel-facts.md) for current hotel facts. Refer to the [discovery summary](client-discovery-summary.md) for historical form evidence and follow-ups.
 
 ## 2. Scope and commercial boundary
 **Phase 1 is website development only.** The client discovery form collects information about wider digital setup, but it does not automatically add those services to the contracted scope.
@@ -14,12 +14,11 @@ Phase 1 website work:
 - Website planning, UI and implementation.
 - Responsive English/Hindi website experience.
 - Approved hotel information and accommodation presentation.
-- Facilities/services pages using verified details.
-- Weddings/events and meetings/conferences enquiry content only where the client confirms these offerings.
-- Gallery using authentic, approved property photographs.
+- Facilities and services content, including the confirmed meeting space.
+- Gallery when authentic, approved property photographs are available.
 - Guest reviews section only when genuine content and permission are available.
-- Location/map using a verified pin.
-- Contact/enquiry forms and approved phone/WhatsApp/email links.
+- Location and directions using the owner-confirmed map pin.
+- Approved WhatsApp and email contact, with a calling action after separate confirmation and enquiry form delivery after Nikosta approves routing.
 - Technical SEO foundations, accessibility and performance considerations.
 
 Not included unless separately approved in writing:
@@ -31,25 +30,25 @@ Not included unless separately approved in writing:
 - Domain, hosting or business email subscriptions/purchases.
 - Hotel management software, booking engine, live room inventory, payment gateway or online payment processing.
 - Digital guest welcome page/QR system if not included in the signed Phase 1 agreement.
-- Production hosting, DevOps and deployment by AI agents.
+- Formal conference, wedding, or event venue pages. These also require client confirmation of the offering.
+- Analytics integration or tracking unless included in the approved scope.
+
+Nikosta alone handles production operations, hosting, DevOps, deployment, and release.
 
 Nikosta service fee in the project brief: ₹18,000. Third-party expenses (domain, hosting, email subscriptions and other external charges) are separate and require client approval. The signed agreement is the controlling commercial document.
 
 ## 3. Source of truth and accuracy
-- Latest client response currently records 4 rooms, 5 flats, and floors G + 3. These figures supersede older notes that said 8 rooms and 2 flats, but must be reconfirmed before public publication.
-- The form does not confirm that the flats are 2 BHK or fully furnished.
-- The capacity entry "8" is ambiguous and must not be interpreted as occupancy.
+- Direct owner confirmations in the facts register supersede older notes and ambiguous form entries.
+- Confirmed accommodation includes ground plus three floors, four rooms, and five fully furnished 2 BHK flats. The maximum is eight guests per flat.
 - Do not infer checkbox selections from the plain-text form export.
 - Do not invent room categories, bed types, bathroom types, AC, Wi-Fi, amenities, prices, policies, menu/cuisine, hours, event capacity, equipment, reviews, ratings, contact permissions, or local distances.
-- Do not use prior unverified notes as proof of current facilities. Obtain client confirmation.
-- No placeholder, assumption, or internal pending note may appear as a real public fact.
+- Mark unresolved details **Pending Client Confirmation**. Omit them and all internal placeholders from public copy, metadata, and structured data.
 
 ## 4. Intended audiences
 - People searching for accommodation in Sitamarhi.
 - Families and individual travellers.
 - Guests considering rooms or flats.
-- People enquiring about events, if the property confirms event services.
-- Organisations enquiring about meetings/conferences, if confirmed.
+- Guests enquiring about conducting a meeting at the property.
 - Visitors looking for verified location and contact information.
 
 ## 5. Website information architecture
@@ -57,45 +56,39 @@ The planned sections are:
 1. Home
 2. Stay / Accommodation
 3. Facilities & Amenities
-4. Weddings & Events (only if confirmed)
-5. Meetings & Conferences (only if confirmed)
-6. About
-7. Destination & Local Guide
-8. Gallery
-9. Guest Reviews (only with approved genuine content)
-10. Location / Contact
-11. FAQ (only answers supported by confirmed policies)
-12. Footer
+4. About
+5. Destination & Local Guide
+6. Gallery (with approved property photos)
+7. Guest Reviews (with approved genuine content)
+8. Location / Contact
+9. FAQ (with confirmed answers)
+10. Footer
 
-See `website-structure.md` for page-level detail.
+Place the meeting space under Facilities & Amenities. See `website-structure.md` for page-level detail.
 
 ## 6. Functional requirements
 
 ### 6.1 Home
 - Clear introduction using approved property name and positioning.
-- Attractive hero with authentic approved property imagery.
+- Hero with authentic property imagery when available and approved.
 - Primary enquiry CTA.
 - Previews of verified accommodation and confirmed facilities.
-- Event/conference highlights only if confirmed.
-- Gallery and location previews.
+- Gallery preview when approved imagery is available and a location preview using the confirmed city and map link.
 - No fabricated awards, review ratings, occupancy claims, discounts or superlatives.
 
 ### 6.2 Accommodation
-- Current working figures: 4 rooms and 5 flats, pending client confirmation before publication.
-- Create categories only after room/flat types and names are supplied.
-- Display only confirmed occupancy, bed/bath type, AC, Wi-Fi, amenities, pricing and photographs.
+- Use Rooms and Flats as the initial groups. Show the four rooms and five fully furnished 2 BHK flats, with a maximum of eight guests per flat.
+- Room categories, room occupancy, bed and bathroom types, unit-specific amenities, rates, and availability are **Pending Client Confirmation**. Add details only once confirmed and approved.
 - Provide an enquiry action; do not imply live availability or instant booking.
-- Do not describe flats as 2 BHK or fully furnished without confirmation.
 
 ### 6.3 Facilities and services
-- Show only facilities that the client explicitly confirms are currently available.
-- For chargeable services, show charges/conditions only after approval.
+- Use the confirmed list in the facts register, including parking, reception/help desk, kitchen, sofa, refrigerator, lift, food service, power backup, and meeting space.
+- Charges, hours, per-unit facilities, and other service terms are **Pending Client Confirmation**. Use the confirmed service names at property level.
 - Do not display checkbox options as available services merely because they appear in the form.
 
-### 6.4 Events and conferences
-- Include these sections only after the client confirms the property offers them.
-- Use enquiry CTAs.
-- Do not claim event types, capacity, equipment, screen size, seating, catering, or availability without evidence.
+### 6.4 Meeting space
+- State that guests can conduct meetings at the property. An approved general enquiry action can support questions about the space.
+- Meeting capacity, equipment, setup, availability, and formal conference, wedding, or event offerings are **Pending Client Confirmation**. Omit unsupported claims and dedicated event or conference pages from the initial plan.
 
 ### 6.5 Gallery
 - Use actual property photographs supplied/approved by the client.
@@ -103,25 +96,26 @@ See `website-structure.md` for page-level detail.
 - Do not represent stock photos or AI-generated images as actual rooms/property.
 
 ### 6.6 Reviews and feedback
+- Review ratings, counts, content, links, and permissions are **Pending Client Confirmation**.
 - Display genuine testimonials only after the client approves exact content and use.
 - External review links require a verified URL.
 - Do not invent ratings, review counts, guest identities or feedback.
 
 ### 6.7 Location and contact
-- Use the client-provided address only after spelling verification.
-- Embed a map only after receiving the exact map pin.
-- Display phone, WhatsApp and email only after confirming which details are approved for public use.
+- Use Sitamarhi, Bihar, India and the [owner-confirmed map pin](https://maps.app.goo.gl/LKcBwA5hMfRDqbTT9) for directions. If an embed is included, verify that it resolves to the same location. Add the detailed street address after its public wording is verified.
+- Use `7779957588` for WhatsApp only. The primary calling number is **Pending Client Confirmation**, so omit call links and telephone structured data.
+- Publish `maheshwaram2026@gmail.com` as the official hotel email. Exclude the historical form address from public pages, contact components, metadata, and structured data.
 - Do not invent travel distances or landmarks.
 
 ### 6.8 Destination and local guide
 - Use verified public facts and reliable sources.
 - Verify distances and travel estimates before publishing.
 - Do not imply hotel partnerships or transport services without confirmation.
+- Railway station pickup/drop and its terms are **Pending Client Confirmation**. Omit this service from the public guide.
 
 ### 6.9 FAQ and policies
-- Answer only using client-approved policy wording.
-- Check-in entered as 12:00 AM is ambiguous; clarify whether midnight or noon.
-- Check-out entered as 11:00 AM requires final confirmation.
+- Use the confirmed check-in time of **12:00 PM (noon)** and check-out time of **11:00 AM**.
+- Other policy wording is **Pending Client Confirmation**.
 - Do not invent cancellation, refund, child, pet, visitor, couple, smoking, alcohol, local-ID or advance-payment rules.
 
 ## 7. Enquiry form
@@ -129,9 +123,9 @@ Potential fields, subject to owner approval:
 - Guest name
 - Contact number
 - Email (optional)
-- Enquiry type (room/flat/event/other, where relevant)
+- Enquiry type (room, flat, meeting space, or other, where relevant)
 - Check-in and check-out dates, where relevant
-- Number of guests (do not imply a maximum before capacity is confirmed)
+- Number of guests (the eight-guest limit applies to a single flat)
 - Preferred accommodation
 - Message
 
@@ -139,9 +133,9 @@ Requirements:
 - Validate inputs and provide accessible labels.
 - Show clear success/error feedback.
 - Protect against spam.
-- Route enquiries only to an owner-approved destination.
+- Enable form delivery only after Nikosta approves the recipient and test destination. The public email and WhatsApp actions are independently approved contact channels.
 - Do not claim a reservation is confirmed when an enquiry is submitted.
-- Collect only necessary personal information and handle it responsibly.
+- Collect only necessary personal information. Agree on who receives and handles submissions before enabling delivery. Use synthetic data for form verification.
 
 ## 8. Non-functional requirements
 ### Performance
@@ -161,7 +155,7 @@ Requirements:
 - Unique page titles and meta descriptions.
 - Logical heading hierarchy and descriptive URLs.
 - Sitemap/robots configuration as appropriate.
-- Structured data only for verified facts.
+- Use verified facts and approved contact channels in metadata and structured data. Keep English and Hindi pages consistent.
 - No guaranteed ranking/traffic claims.
 
 ### Security and privacy
@@ -171,15 +165,16 @@ Requirements:
 - No production credentials or real guest data in development.
 
 ## 9. Acceptance criteria
-- Approved pages and sections are implemented.
+- Implement the approved release pages and sections. Nikosta decides whether an optional feature with missing inputs is omitted or required for release. Omitted features leave no broken links or public placeholders.
 - Responsive behaviour is verified across representative screen sizes.
 - English and Hindi content/navigation work as approved.
 - All public hotel facts are client-confirmed and approved.
 - No unverified checkbox items, policies, room features or testimonials are presented as facts.
-- Contact links and forms use approved destinations and work correctly.
-- Map uses the verified pin.
-- Accessibility, performance and technical SEO checks are run and reported.
-- Owner reviews and approves before release.
+- Verify that published WhatsApp and email links use the approved destinations. Where calling is included, use a separately confirmed calling number. Check that the historical form email is absent from all public surfaces.
+- If enquiry form delivery is enabled, verify validation, feedback, and routing with synthetic submissions to an approved test destination.
+- If included, check that the directions link and any map embed resolve to the owner-confirmed pin. Publish gallery photos, reviews, and additional policies only when their respective inputs are approved.
+- Run applicable accessibility, performance, SEO, security, and content checks. Report outcomes and any blocked checks.
+- Nikosta reviews and approves before release.
 
 ## 10. Open items
-Track all missing and ambiguous client information in `client-discovery-summary.md` and `confirmed-hotel-facts.md`. Do not block early design work on facts that can safely remain placeholders internally, but do not publish them.
+Use the [facts register](confirmed-hotel-facts.md) and [discovery follow-ups](client-discovery-summary.md#12-priority-client-follow-up-list) to track **Pending Client Confirmation** items. Early design can proceed with internal placeholders. Resolve only the inputs needed for each approved feature before enabling it.

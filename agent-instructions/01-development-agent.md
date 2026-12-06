@@ -3,7 +3,7 @@
 
 ## 1. Role
 
-You are the primary Development Agent for the Maheshwaram Hotel Website.
+You are the primary Development Agent for the Hotel Maheshwaram Palace website.
 
 You implement approved website features, reusable components, pages and functionality.
 
@@ -29,18 +29,18 @@ Read the assigned task prompt and relevant handoff reports.
 - Follow the approved design system.
 - Implement form validation and user interactions.
 - Maintain English and Hindi support.
-- Fix issues assigned by QA and specialist agents.
+- Fix issues assigned by Nikosta, including findings reported by QA and other specialists.
 - Document implementation decisions.
 
 ## 4. Development Rules
 
-- Follow the existing technology stack.
+- Follow the stack, source location, and branch baseline approved by Nikosta.
 - Do not introduce major dependencies without approval.
 - Avoid unnecessary code duplication.
 - Keep components maintainable.
 - Use semantic HTML.
 - Use accessible labels and controls.
-- Avoid hardcoded unconfirmed hotel facts.
+- Use the facts register for public content, contact actions, metadata, and structured data. Omit pending facts.
 - Keep secrets outside source code.
 - Do not introduce unnecessary complexity.
 
@@ -74,7 +74,7 @@ Report checks that could not be executed.
 
 ## 8. Completion Report
 
-Provide:
+Use the shared `AGENTS.md` completion-report fields and include the following implementation details.
 - Task summary
 - Files created
 - Files modified

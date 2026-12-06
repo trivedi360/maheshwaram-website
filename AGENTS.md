@@ -15,19 +15,18 @@ Before any task, read this file and the relevant files in `project-docs/` and `a
 - `project-docs/website-structure.md`
 - `project-docs/design-guidelines.md`
 - `project-docs/project-workflow.md`
+- `project-docs/agent-handoffs.md` when taking over or handing off work
 
 ## Source-of-truth and conflicting information
-The latest client discovery response supplied to the project owner is the current source for client-provided information. The summary in `client-discovery-summary.md` records whether each item is confirmed, unclear, or pending.
-- Do not carry forward superseded figures from older notes.
-- Current client response says 4 rooms and 5 flats. Older notes said 8 rooms and 2 flats. Do not use the older figures.
-- Use the property name "Hotel Maheshwaram Palace" in customer-facing content unless the owner approves a different brand treatment.
-- Do not convert ambiguous checkbox exports into confirmed selections.
-- If sources conflict or a detail is unclear, stop and ask the project owner. Do not guess.
+Use `project-docs/confirmed-hotel-facts.md` as the current register for website content. The latest direct owner confirmations take precedence over older notes and form entries. `project-docs/client-discovery-summary.md` preserves form evidence and records its current status.
+- Use **Hotel Maheshwaram Palace** in customer-facing content.
+- Use explicit, unambiguous client evidence for details that the owner has not superseded. Checkbox option labels alone do not establish selections.
+- Mark unresolved details **Pending Client Confirmation**. Ask Nikosta if a conflict remains after applying the source hierarchy or if a decision blocks the assigned task.
 
 ## No-invention rule
 Never invent or assume address details beyond the client-provided address, room categories, bed types, occupancy, prices, amenities, dining menu/cuisine, operating hours, policies, event capacity, conference equipment, review text/ratings, nearby distances, contact numbers for public display, or booking availability.
-The form's "8" capacity entry is ambiguous; do not interpret it as occupancy per room or property capacity until clarified.
-Do not publish any item marked pending, unclear, or awaiting approval as fact.
+The confirmed maximum of eight guests applies to each flat. Omit pending facts from public pages, metadata, structured data and components.
+Use `7779957588` only for WhatsApp. The official hotel email is `maheshwaram2026@gmail.com`. Never publish the form email `itzone.stm@gmail.com` as hotel contact information.
 
 ## Phase 1 scope
 Phase 1 is website development only: design and build the approved responsive website, content structure, enquiry/contact interactions, and agreed technical SEO/accessibility/performance foundations.
@@ -36,7 +35,7 @@ The client discovery form gathers information about wider digital setup; it does
 
 ## Development rules
 - Inspect the repository and existing code before changing anything.
-- Follow the approved technology stack and conventions.
+- Follow the technology stack and conventions approved by Nikosta. For the first implementation task, use the source location and branch baseline Nikosta assigns.
 - Do not add major dependencies or change architecture without approval.
 - Make only task-related changes; do not overwrite unrelated work.
 - Use reusable components, semantic HTML, responsive layouts, accessible controls, and optimised authentic imagery.
@@ -46,13 +45,13 @@ The client discovery form gathers information about wider digital setup; it does
 ## Git and collaboration rules
 - Work only on the branch assigned by the owner.
 - Never develop directly on `main`.
-- Do not force-push, delete branches, merge pull requests, or commit unless explicitly authorised.
-- Do not allow multiple agents to edit the same files concurrently.
+- Nikosta alone approves and performs merges. Agents may commit or push only when explicitly authorised. Never force-push or delete branches.
+- Agents can recommend work. Nikosta approves and assigns implementation, including fixes identified during review. Assign one implementation owner per task and avoid concurrent edits to the same files.
 - Report assumptions, blockers, and files changed.
 
 ## Production and security restrictions
-The project owner personally handles DevOps, hosting, DNS, production access, deployment, and final release.
-Agents must not request or access production credentials, change DNS/hosting, modify production databases, or deploy.
+Nikosta alone handles production operations, including DevOps, hosting, DNS, analytics accounts, production access and configuration, deployment, and final release.
+Agents may review or validate within assigned non-production environments. Do not request or access production credentials or accounts, change production systems, or deploy.
 Never ask the client to send passwords through forms, chat, email, or repository files. Use owner-controlled, authorised access methods where needed.
 
 ## Verification and completion report

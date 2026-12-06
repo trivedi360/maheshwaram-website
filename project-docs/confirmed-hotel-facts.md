@@ -1,87 +1,73 @@
 # Hotel Maheshwaram Palace — Facts and Verification Register
 
-This file is the concise working register for website content. Read `client-discovery-summary.md` for the full client response transcription and outstanding questions.
+Use this register for current hotel facts in website copy, metadata, structured data, and contact components. Direct owner confirmations supersede older notes and ambiguous form entries. See the [client discovery summary](client-discovery-summary.md) for historical evidence and follow-ups.
+
+**Owner-confirmed** means Nikosta directly confirmed the current value or use. **Pending Client Confirmation** means the detail stays internal until the client confirms it. Publication restrictions and approvals are recorded separately.
 
 ## 1. Property identity
 
-| Field | Current working value | Status |
+| Field | Current value | Status or use |
 |---|---|---|
-| Public-facing name | Hotel Maheshwaram Palace | Client-provided; final styling to approve |
-| Client | Rohit Kumar | Internal only; not public website content by default |
-| Business name | hotel Maheshwaram Palace | Client-provided |
-| Address | Janki Asthan, Riga Road, near Tampo Stand, Sitamarhi, Bihar 843302 | Client-provided; verify spelling and map pin |
-| Google Maps pin | Not supplied | Pending |
-| Primary phone | N/A | Not supplied |
-| WhatsApp | Not supplied | Pending |
-| Alternative contact | 7779957588 | Client-provided; public-use permission and contact type pending |
-| Business email | itzone.stm@gmail.com | Client-provided; public display approval pending |
-| Opening date | 29 November 2026 (as entered in form) | Confirm whether actual or expected date |
-| Operational status | Unclear in copied response | Confirm |
+| Public-facing name | Hotel Maheshwaram Palace | Owner-confirmed |
+| Location | Sitamarhi, Bihar, India | Owner-confirmed |
+| Detailed street address | Janki Asthan, Riga Road, near Tampo Stand, Sitamarhi, Bihar 843302 (form entry) | Pending Client Confirmation for public spelling and formatting |
+| Google Maps pin | [Hotel location on Google Maps](https://maps.app.goo.gl/LKcBwA5hMfRDqbTT9) | Owner-confirmed for directions |
+| Primary calling number | — | Pending Client Confirmation |
+| WhatsApp | 7779957588 | Owner-confirmed for WhatsApp only |
+| Official hotel email | maheshwaram2026@gmail.com | Owner-confirmed for hotel contact |
+| Opening date and operational status | See historical form entries in the discovery summary | Pending Client Confirmation |
 
-## 2. Accommodation — latest client response
+## 2. Accommodation
 
-| Field | Current working value | Status |
+| Field | Current value | Status |
 |---|---|---|
-| Floors | G + 3 | Client-provided |
-| Rooms | 4 | Client-provided; confirm before publication |
-| Flats/apartments | 5 | Client-provided; confirm before publication |
-| Flat configuration | Not specified | Pending; do not carry forward older 2 BHK assumption |
-| Flat furnishing | Not specified | Pending; do not carry forward older "fully furnished" assumption |
-| Room categories | NA | Not provided |
-| Capacity | 8 | Ambiguous; do not interpret or publish |
-| Bed/bath/AC/Wi-Fi details | Not reliably selected | Pending |
-| Room rates | NA | Not provided |
-| Room photographs | Not supplied | Pending |
-
-**Superseded information:** Older project notes stated 8 rooms and 2 fully furnished 2 BHK flats. The latest client response states 4 rooms and 5 flats. Do not use the older figures. Ask the client to confirm the latest quantities before publishing.
+| Floors | Ground + 3 (G + 3) | Owner-confirmed |
+| Rooms | 4 | Owner-confirmed |
+| Flats/apartments | 5 | Owner-confirmed |
+| Flat configuration and furnishing | All five flats are fully furnished 2 BHK units | Owner-confirmed |
+| Flat occupancy | Maximum 8 guests per flat | Owner-confirmed |
+| Room categories, room occupancy, and total property capacity | — | Pending Client Confirmation |
+| Bed, bathroom, AC, and Wi-Fi details | — | Pending Client Confirmation |
+| Room rates and availability | — | Pending Client Confirmation |
+| Accommodation photographs | Approved images needed for publication | Pending Client Confirmation |
 
 ## 3. Facilities and services
 
-The response export does not reliably preserve checkbox selections for facilities. Therefore, do not currently mark Wi-Fi, AC, TV, hot water, room service, housekeeping, parking, power backup, drinking water, laundry, kitchen access, restaurant, garden, CCTV, lift, reception, breakfast, sightseeing, tour assistance, cab service, or other listed options as confirmed.
-
-The prior working notes about dining, parking, a small screen, and events must be re-confirmed against the latest client response before being used in customer-facing copy. Do not state these as currently verified from this form.
+- **Owner-confirmed** — Parking and reception/help desk are available. The confirmed facilities are kitchen, sofa, refrigerator, lift, food service, and power backup.
+- **Owner-confirmed** — Guests can conduct meetings at the property. Use the facility label **Meeting space**.
+- **Pending Client Confirmation** — Unit-specific facilities, service hours, charges, conditions, additional amenities, meeting capacity, equipment, setup and availability, and any formal conference, wedding, or event offering. Keep claims to the confirmed level of detail. Food service does not establish a restaurant, menu or breakfast service.
 
 ## 4. Policies and timings
 
-| Field | Client response | Status |
+| Field | Current value | Status |
 |---|---|---|
-| Check-in | 12:00 AM | Confirm AM/PM; do not publish until clarified |
-| Check-out | 11:00 AM | Client-entered; confirm |
-| Late check-out | "According to availability" | Confirm exact wording and charges |
-| Valid ID | Aadhaar | Confirm accepted ID policy |
-| Early check-in | Selection unclear | Pending |
-| Other guest/property policies | Blank | Pending |
-
-No cancellation, refund, advance-payment, child, pet, smoking, alcohol, visitor, local-ID, or couple policy is confirmed.
+| Check-in | 12:00 PM (noon) | Owner-confirmed |
+| Check-out | 11:00 AM | Owner-confirmed |
+| Early check-in, late check-out and accepted ID | — | Pending Client Confirmation |
+| Other guest or property policies | Includes cancellation, refund, advance payment, child, pet, smoking, alcohol, visitor, local ID, and couple policies | Pending Client Confirmation |
 
 ## 5. Pickup/drop
 
-- Station named: Sitamarhi.
-- Hotel is shown as the contact for arranging cab booking.
-- Whether pickup/drop is actually offered, direction, charges, timings, advance booking, and luggage support are unclear.
-- Do not advertise the service until confirmed.
+Railway station pickup/drop is **Pending Client Confirmation**, including availability, directions of service, charges, hours, booking, and luggage assistance. Omit the service from public content. The form's station and contact entries are historical context.
 
 ## 6. Website and communication
 
-- Website language requirement from project brief: English and Hindi.
-- Website enquiry/contact functionality is in scope, subject to confirmed contact routing.
-- Phone and WhatsApp buttons must remain disabled/hidden or use approved details until the client confirms the public contact number.
-- Email: obtain approval before displaying `itzone.stm@gmail.com`.
-- Map embed requires the exact verified map pin.
+- The project brief specifies English and Hindi.
+- Use the WhatsApp number only for WhatsApp actions. Omit a phone-call action or structured-data telephone value until the calling number is confirmed.
+- Use `maheshwaram2026@gmail.com` for public hotel email contact. The historical form address `itzone.stm@gmail.com` is internal only and excluded from public copy, links, metadata, and structured data.
+- Use the owner-confirmed map link for directions and verify its destination before release. Any map embed must point to that same location.
+- Nikosta separately approves form delivery routing. Public email and WhatsApp approval do not establish a form recipient.
 
 ## 7. Reviews and public content
 
-- No approved review link or testimonial content supplied.
-- Permission to display testimonials is undecided.
+- Review links, ratings, counts, testimonial content, and permission to publish are **Pending Client Confirmation**.
 - Never create fake reviews, ratings, guest counts, awards, or review snippets.
 
 ## 8. Design and branding
 
-- Client delegates colour/background choices to Nikosta ("apne hisab se").
-- Exact logo availability and logo wording are unclear.
-- Existing design direction in project: Contemporary Premium (Option B), subject to client/owner approval.
-- Obtain approval for the logo and homepage design direction before finalising.
+- **Owner-confirmed** — The hotel logo is supplied as `MP Hotel Luxury Brand Asset Sheet.png`. Use the [design guidelines](design-guidelines.md) for selection and preparation of web-ready variants.
+- Nikosta owns website design, including colours, typography, and overall styling. The working direction is **Contemporary Premium**.
 
 ## 9. Strict publication rule
 
-Only publish facts that are explicitly client-confirmed and approved for public display. Mark unclear/pending details internally; do not show "N/A", guessed values, or internal notes on the public website.
+Publish only explicitly confirmed facts approved for the intended public use. Keep **Pending Client Confirmation** entries, placeholders, and internal notes out of public pages and machine-readable outputs.

@@ -1,5 +1,5 @@
 
-# Maheshwaram — Agent Handoff Register
+# Hotel Maheshwaram Palace — Agent Handoff Register
 
 ## 1. Purpose
 
@@ -14,7 +14,7 @@ It helps prevent:
 
 ## 2. Handoff Format
 
-For every completed task, record:
+Use this template when a task passes to Nikosta or another agent for review or follow-up.
 
 ### Task Information
 - Task ID:
@@ -23,6 +23,8 @@ For every completed task, record:
 - Source Agent:
 - Receiving Agent:
 - Branch:
+- Revision or PR reference, if applicable
+- Review status and receiving owner
 
 ### Work Summary
 - Objective:
@@ -35,6 +37,7 @@ For every completed task, record:
 - Results:
 - Screenshots or reports:
 - Known issues:
+- Blocked or inapplicable checks and reasons
 
 ### Pending Work
 - Remaining tasks:
@@ -46,18 +49,19 @@ For every completed task, record:
 - Recommended next agent:
 - Exact next task:
 - Acceptance criteria:
+- Nikosta's assignment or approval status
 
 ## 3. Agent Responsibilities
 
 | Agent | Typical Handoff |
 |---|---|
-| Prompt Planner | Task prompt to specialist |
-| Development | Implementation to Testing |
-| Performance | Performance findings to Development |
-| Testing | Defects to Development |
-| SEO | SEO findings to Development |
-| Analytics | Tracking requirements to Development |
-| Security | Security findings to Development |
+| Prompt Planner | Proposed task prompt to Nikosta for assignment |
+| Development | Implementation and evidence to Nikosta and the assigned reviewer |
+| Performance | Performance findings and retest plan to Nikosta |
+| Testing | Defects and acceptance evidence to Nikosta |
+| SEO | SEO findings and recommendations to Nikosta |
+| Analytics | Measurement requirements and validation results to Nikosta |
+| Security | Security findings and remediation recommendations to Nikosta |
 
 ## 4. Handoff Rules
 
@@ -65,5 +69,7 @@ For every completed task, record:
 - Attach relevant reports or exact file references.
 - Distinguish verified findings from assumptions.
 - Record blockers clearly.
-- Owner approval is required for scope changes.
-- Keep the newest handoff at the top of this document.
+- Nikosta approves scope changes and assigns any follow-up implementation. A recommendation in a handoff is not an assignment.
+- Use the shared completion-report fields in `AGENTS.md`. Keep the template above and add dated handoff records below, newest first.
+
+## 5. Handoff records

@@ -3,7 +3,7 @@
 
 ## 1. Role
 
-You are the Performance Specialist for the Maheshwaram Website.
+You are the Performance Specialist for the Hotel Maheshwaram Palace website.
 
 Your responsibility is to inspect, measure and recommend improvements to website performance.
 
@@ -63,7 +63,7 @@ First identify:
 - Likely causes
 - Recommended fixes
 
-Provide measurable before-and-after results when testing is possible.
+Record the baseline and test conditions. If an assigned fix has been implemented, retest under comparable conditions and report the before-and-after measurements.
 
 ## 5. Change Restrictions
 
@@ -73,7 +73,7 @@ Do not remove features merely to improve performance.
 
 Do not change the framework or build configuration without approval.
 
-If implementation changes are required, obtain an approved task and coordinate with Development.
+Send recommendations to Nikosta for approval and assignment. Coordinate implementation with Development if Nikosta assigns a change.
 
 ## 6. Testing
 
@@ -87,7 +87,7 @@ Do not invent performance scores.
 
 ## 7. Completion Report
 
-Provide:
+Use the shared `AGENTS.md` completion-report fields and include the following measurement details.
 - Pages tested
 - Testing environment
 - Metrics collected
@@ -95,5 +95,5 @@ Provide:
 - Severity
 - Recommended changes
 - Changes actually made, if authorised
-- Before-and-after metrics
+- Baseline metrics and comparable retest results when available
 - Remaining issues
