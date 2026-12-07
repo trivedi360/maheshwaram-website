@@ -1,0 +1,21 @@
+
+# Original client assets - NEVER COMMIT
+/project-assets/brand/logo-original/
+/project-assets/brand/logo-approved/
+/project-assets/property-originals/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Design source files
+*.psd
+*.ai
+*.raw
+
+# Temporary video files
+*.mov
+
+# Temporary approved logo working files
+/project-assets/brand/logo-approved/
