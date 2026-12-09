@@ -1,7 +1,7 @@
 # Hotel Maheshwaram Palace — Design Guidelines
 
 ## 1. Design direction
-The working direction is **Contemporary Premium**. Nikosta owns website design, including colours, typography, layout, and overall styling.
+The approved direction is **Contemporary Premium**. Nikosta owns website design, including layout and the application of the approved palette and typography.
 
 The visual experience should communicate hospitality, comfort, trust, clarity and a contemporary premium feel.
 
@@ -9,7 +9,7 @@ Avoid:
 - Overcrowded layouts
 - Oversaturated colours
 - Excessive gradients
-- Too many animations
+- Heavy shadows, excessive animation, and unnecessary decoration
 - Generic template-like sections
 - Unsupported luxury claims or visual promises
 
@@ -20,15 +20,22 @@ Avoid:
 - Do not invent an approved symbol, slogan or brand story.
 
 ## 3. Colour system
-- Use central design tokens/CSS variables.
-- Choose a restrained palette that works with the confirmed logo and the Contemporary Premium direction.
-- Maintain accessible contrast.
-- Avoid scattering hardcoded colours across components.
-- Record the palette after Nikosta reviews the visual concept.
+
+| Colour | Hex |
+|---|---|
+| Forest Green | `#263B32` |
+| Champagne Gold | `#B99B68` |
+| Warm Ivory | `#F6F2E9` |
+| White | `#FFFFFF` |
+| Charcoal | `#333631` |
+| Muted Sage | `#DCE4DC` |
+| Light Gold | `#E8DDC8` |
+
+Keep the colours in shared design tokens. Use Forest Green or Charcoal for readable text on light backgrounds. Reserve Champagne Gold for accents on White and Warm Ivory because those pairings have insufficient contrast for normal text. Check text, controls, and focus states against their actual backgrounds.
 
 ## 4. Typography
-- Choose readable typefaces with reliable Latin and Devanagari/Hindi support.
-- Check Hindi glyph rendering, line-height and wrapping.
+- Use Playfair Display for headings and Inter for body text, navigation, and buttons.
+- Launch in English only. Consider Noto Sans Devanagari when Hindi is approved, and verify glyph rendering, line-height, and wrapping then.
 - Maintain clear heading hierarchy and comfortable body-text size.
 - Avoid overly decorative fonts for long text.
 
@@ -37,6 +44,7 @@ Avoid:
 - Generous whitespace and consistent spacing.
 - Clear content hierarchy and section rhythm.
 - Use authentic, client-approved property photographs.
+- Use only approved web-ready copies from `website-code/public/assets/`. Follow the [asset register](../project-assets/asset-register.md) for originals and approvals.
 - Do not use stock/AI imagery as if it depicts the actual property.
 - Optimise image dimensions/formats and provide useful alt text.
 
@@ -51,7 +59,7 @@ Avoid:
 Test small mobile, large mobile, tablet, laptop and desktop. Avoid horizontal overflow, tiny tap targets and layouts that depend on desktop-only hover.
 
 ## 8. Approval workflow
-1. Present a homepage visual concept and proposed palette.
+1. Present a homepage visual concept using the approved palette and typography.
 2. Select logo variants and prepare web-ready exports for the intended placements.
 3. Review the concept and asset treatments with Nikosta.
 4. Record the approved variants and design tokens.

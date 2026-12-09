@@ -14,6 +14,7 @@ Before any task, read this file and the relevant files in `project-docs/` and `a
 - `project-docs/requirements.md`
 - `project-docs/website-structure.md`
 - `project-docs/design-guidelines.md`
+- `project-assets/asset-register.md` when preparing or using assets
 - `project-docs/project-workflow.md`
 - `project-docs/agent-handoffs.md` when taking over or handing off work
 
@@ -29,17 +30,20 @@ The confirmed maximum of eight guests applies to each flat. Omit pending facts f
 Use `7779957588` only for WhatsApp. The official hotel email is `maheshwaram2026@gmail.com`. Never publish the form email `itzone.stm@gmail.com` as hotel contact information.
 
 ## Phase 1 scope
-Phase 1 is website development only: design and build the approved responsive website, content structure, enquiry/contact interactions, and agreed technical SEO/accessibility/performance foundations.
-Do not silently add OTA listing management, social media management, Google Business Profile administration, email subscription purchase, paid marketing, booking engine, live inventory, payment gateway, or hotel-management software. Treat these as excluded or separately approved work according to the signed agreement.
+Phase 1 is an enquiry-based website with the seven primary pages in `project-docs/website-structure.md`. Launch in English only. Keep content reusable for future Hindi support. Hindi translations and a language selector are outside this phase.
+The scope includes the responsive design, approved hotel content, enquiry and contact interactions, and technical SEO, accessibility, and performance foundations. Phase 1 excludes live inventory, a booking engine, a payment gateway, hotel-management software, a separate backend or database, and unapproved third-party integrations.
+Treat OTA listing management, social media management, Google Business Profile administration, email subscription purchase, and paid marketing as separate work under the signed agreement.
 The client discovery form gathers information about wider digital setup; it does not by itself expand the contracted Phase 1 scope.
 
 ## Development rules
 - Inspect the repository and existing code before changing anything.
 - Follow the technology stack and conventions approved by Nikosta. For the first implementation task, use the source location and branch baseline Nikosta assigns.
+- Follow the Contemporary Premium design tokens and typography in `project-docs/design-guidelines.md`.
 - Do not add major dependencies or change architecture without approval.
 - Make only task-related changes; do not overwrite unrelated work.
 - Use reusable components, semantic HTML, responsive layouts, accessible controls, and optimised authentic imagery.
 - Never use stock imagery as if it depicts the actual property.
+- Keep original client assets outside Git. Use only approved web-ready copies in `website-code/public/assets/`.
 - Keep secrets and personal data out of source code and public assets.
 
 ## Git and collaboration rules

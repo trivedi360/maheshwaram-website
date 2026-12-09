@@ -37,7 +37,7 @@ Do not expose the client's personal name or phone details in public website copy
 | Logo name and type | "Short name logo". No reliable type selection. | Use the confirmed MP HOTEL artwork and the full property name in public copy. Nikosta selects the web variants. |
 | Preferred symbol/theme | Options listed with no reliable selection | Use the supplied artwork as the logo reference |
 | Primary colour, secondary colour, and background | "apne hisab se" (at Nikosta's discretion) | Nikosta owns colours, typography and overall styling |
-| Design style | Multiple options listed with no reliable selection | Working direction: **Contemporary Premium** |
+| Design style | Multiple options listed with no reliable selection | Approved direction: **Contemporary Premium**. See the [design guidelines](design-guidelines.md) for the palette and typography. |
 | Reference websites / special design requests | Blank | Pending Client Confirmation if needed for an approved design task |
 
 ## 3. Property and accommodation
@@ -153,7 +153,7 @@ These details are **Pending Client Confirmation** if needed for an approved feat
 6. Review content, ratings, public review link, and testimonial permissions.
 7. Specific property classification, operational status, and the meaning of the form's opening date if used in public copy.
 
-Nikosta separately decides form routing, which optional features are needed for release, and any work beyond the signed Phase 1 scope.
+Nikosta separately approves the form delivery method and routing and any change to the [seven-page Phase 1 scope](website-structure.md). Gallery and Guest Reviews require approved content before publication.
 
 ## 13. Privacy and handling
 

@@ -56,7 +56,7 @@ Check public metadata and structured data against the facts register. Any includ
 - Do not claim guaranteed Google rankings.
 - Do not insert misleading keywords.
 - Keep content natural and useful.
-- Send changes to Nikosta for approval and assignment. Keep page and search information consistent in English and Hindi and omit claims for pending services or reviews.
+- Send changes to Nikosta for approval and assignment. Keep English page content and search metadata consistent. Omit claims for pending services or reviews.
 
 ## 5. Restrictions
 

@@ -28,7 +28,6 @@ Inspect the implementation and relevant development handoff.
 - Form validations
 - Error messages
 - Success messages
-- Language switching
 - Gallery interactions
 - Contact actions
 
@@ -59,7 +58,7 @@ Test applicable supported browsers for the task. Record which combinations of br
 - Colour contrast
 
 ### Content Testing
-Check English and Hindi content against the facts register.
+Check the English launch content against the facts register. Verify the document language is `en` and the navigation follows the approved sitemap. Hindi translations and language switching are outside Phase 1.
 - Hotel name
 - Accommodation information
 - Facilities

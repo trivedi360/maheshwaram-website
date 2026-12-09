@@ -28,7 +28,7 @@ Read the assigned task prompt and relevant handoff reports.
 - Maintain code quality.
 - Follow the approved design system.
 - Implement form validation and user interactions.
-- Maintain English and Hindi support.
+- Deliver the English-only Phase 1 site. Keep copy reusable for future Hindi support. Defer translations, locale routing, and the language selector.
 - Fix issues assigned by Nikosta, including findings reported by QA and other specialists.
 - Document implementation decisions.
 

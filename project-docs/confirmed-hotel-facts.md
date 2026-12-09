@@ -52,11 +52,11 @@ Railway station pickup/drop is **Pending Client Confirmation**, including availa
 
 ## 6. Website and communication
 
-- The project brief specifies English and Hindi.
+- Phase 1 launches in English only. Hindi can be introduced in a future approved phase.
 - Use the WhatsApp number only for WhatsApp actions. Omit a phone-call action or structured-data telephone value until the calling number is confirmed.
 - Use `maheshwaram2026@gmail.com` for public hotel email contact. The historical form address `itzone.stm@gmail.com` is internal only and excluded from public copy, links, metadata, and structured data.
 - Use the owner-confirmed map link for directions and verify its destination before release. Any map embed must point to that same location.
-- Nikosta separately approves form delivery routing. Public email and WhatsApp approval do not establish a form recipient.
+- Nikosta separately approves the form delivery method and routing. Public email and WhatsApp approval do not establish a form recipient.
 
 ## 7. Reviews and public content
 
@@ -66,7 +66,7 @@ Railway station pickup/drop is **Pending Client Confirmation**, including availa
 ## 8. Design and branding
 
 - **Owner-confirmed** — The hotel logo is supplied as `MP Hotel Luxury Brand Asset Sheet.png`. Use the [design guidelines](design-guidelines.md) for selection and preparation of web-ready variants.
-- Nikosta owns website design, including colours, typography, and overall styling. The working direction is **Contemporary Premium**.
+- Nikosta owns website design. The approved direction is **Contemporary Premium**, with the palette and typography recorded in the [design guidelines](design-guidelines.md).
 
 ## 9. Strict publication rule
 

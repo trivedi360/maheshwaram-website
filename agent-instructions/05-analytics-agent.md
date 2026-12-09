@@ -33,7 +33,6 @@ Plan measurement only when Nikosta approves the scope. Consider the following fo
 - Contact form submissions when approved delivery is enabled
 - Accommodation enquiries
 - Meeting space enquiries when an approved enquiry action exists
-- Language selection
 - Gallery interactions
 
 ### Conversion Measurement

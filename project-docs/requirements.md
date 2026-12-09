@@ -8,27 +8,30 @@ The website should introduce the property, present only verified accommodation a
 Use the [facts register](confirmed-hotel-facts.md) for current hotel facts. Refer to the [discovery summary](client-discovery-summary.md) for historical form evidence and follow-ups.
 
 ## 2. Scope and commercial boundary
-**Phase 1 is website development only.** The client discovery form collects information about wider digital setup, but it does not automatically add those services to the contracted scope.
+**Phase 1 is an enquiry-based hotel information website.** Wider digital setup entries from the client discovery form are subject to the signed scope.
 
 Phase 1 website work:
 - Website planning, UI and implementation.
-- Responsive English/Hindi website experience.
+- Seven approved primary pages with responsive desktop, tablet, and mobile layouts.
+- English-only launch with content and components organized to support Hindi later. Hindi translations, a language selector, and internationalisation dependencies are outside Phase 1.
+- The approved [Contemporary Premium design system](design-guidelines.md).
 - Approved hotel information and accommodation presentation.
 - Facilities and services content, including the confirmed meeting space.
 - Gallery when authentic, approved property photographs are available.
-- Guest reviews section only when genuine content and permission are available.
-- Location and directions using the owner-confirmed map pin.
-- Approved WhatsApp and email contact, with a calling action after separate confirmation and enquiry form delivery after Nikosta approves routing.
+- Guest Reviews with genuine content approved for publication.
+- Location and map directions using the owner-confirmed pin.
+- Approved WhatsApp and email contact, with a calling action after separate confirmation. Enquiry form delivery requires Nikosta's approval of the method and routing.
 - Technical SEO foundations, accessibility and performance considerations.
 
-Not included unless separately approved in writing:
+Excluded from Phase 1 are a live room inventory, online booking engine, payment gateway or online payment processing, hotel management software, a separate backend or database, and unapproved third-party integrations. Enquiry actions communicate interest in a stay or facility.
+
+The following require separate written approval:
 - OTA account creation/management or listing publication on Airbnb, Booking.com, MakeMyTrip, Cleartrip or other platforms.
 - Social media account setup or ongoing posting/management.
 - Influencer marketing or paid advertisements.
 - Professional photography.
 - Google Business Profile creation, verification or ongoing management.
 - Domain, hosting or business email subscriptions/purchases.
-- Hotel management software, booking engine, live room inventory, payment gateway or online payment processing.
 - Digital guest welcome page/QR system if not included in the signed Phase 1 agreement.
 - Formal conference, wedding, or event venue pages. These also require client confirmation of the offering.
 - Analytics integration or tracking unless included in the approved scope.
@@ -52,32 +55,31 @@ Nikosta service fee in the project brief: ₹18,000. Third-party expenses (domai
 - Visitors looking for verified location and contact information.
 
 ## 5. Website information architecture
-The planned sections are:
+The approved Phase 1 sitemap contains exactly seven primary pages:
 1. Home
-2. Stay / Accommodation
-3. Facilities & Amenities
-4. About
-5. Destination & Local Guide
-6. Gallery (with approved property photos)
-7. Guest Reviews (with approved genuine content)
-8. Location / Contact
-9. FAQ (with confirmed answers)
-10. Footer
+2. Stay
+3. Facilities
+4. Gallery
+5. Guest Reviews
+6. Location
+7. Contact
 
-Place the meeting space under Facilities & Amenities. See `website-structure.md` for page-level detail.
+Integrate About content into Home and verified destination-guide content into Location. Defer the FAQ. Keep meeting space under Facilities. Header, navigation, footer, and enquiry actions are shared elements. Additional primary pages require Nikosta's approval. See the [page plan](website-structure.md) for the routes and publication conditions.
 
 ## 6. Functional requirements
 
 ### 6.1 Home
 - Clear introduction using approved property name and positioning.
+- Include the approved property introduction and relevant About content on Home.
 - Hero with authentic property imagery when available and approved.
 - Primary enquiry CTA.
 - Previews of verified accommodation and confirmed facilities.
-- Gallery preview when approved imagery is available and a location preview using the confirmed city and map link.
+- Include Gallery and Guest Reviews previews when approved content is available, and a location preview using the confirmed city and map link.
 - No fabricated awards, review ratings, occupancy claims, discounts or superlatives.
 
 ### 6.2 Accommodation
 - Use Rooms and Flats as the initial groups. Show the four rooms and five fully furnished 2 BHK flats, with a maximum of eight guests per flat.
+- Show the confirmed check-in time of **12:00 PM (noon)** and check-out time of **11:00 AM**. Other policy wording is **Pending Client Confirmation**.
 - Room categories, room occupancy, bed and bathroom types, unit-specific amenities, rates, and availability are **Pending Client Confirmation**. Add details only once confirmed and approved.
 - Provide an enquiry action; do not imply live availability or instant booking.
 
@@ -101,22 +103,15 @@ Place the meeting space under Facilities & Amenities. See `website-structure.md`
 - External review links require a verified URL.
 - Do not invent ratings, review counts, guest identities or feedback.
 
-### 6.7 Location and contact
+### 6.7 Location
 - Use Sitamarhi, Bihar, India and the [owner-confirmed map pin](https://maps.app.goo.gl/LKcBwA5hMfRDqbTT9) for directions. If an embed is included, verify that it resolves to the same location. Add the detailed street address after its public wording is verified.
+- Incorporate relevant destination-guide information using verified public facts and reliable sources. Verify landmarks, distances, and travel estimates before publishing.
+- Railway station pickup/drop and its terms are **Pending Client Confirmation**. Omit the service and any unconfirmed transport partnerships.
+
+### 6.8 Contact
 - Use `7779957588` for WhatsApp only. The primary calling number is **Pending Client Confirmation**, so omit call links and telephone structured data.
 - Publish `maheshwaram2026@gmail.com` as the official hotel email. Exclude the historical form address from public pages, contact components, metadata, and structured data.
-- Do not invent travel distances or landmarks.
-
-### 6.8 Destination and local guide
-- Use verified public facts and reliable sources.
-- Verify distances and travel estimates before publishing.
-- Do not imply hotel partnerships or transport services without confirmation.
-- Railway station pickup/drop and its terms are **Pending Client Confirmation**. Omit this service from the public guide.
-
-### 6.9 FAQ and policies
-- Use the confirmed check-in time of **12:00 PM (noon)** and check-out time of **11:00 AM**.
-- Other policy wording is **Pending Client Confirmation**.
-- Do not invent cancellation, refund, child, pet, visitor, couple, smoking, alcohol, local-ID or advance-payment rules.
+- Enable the enquiry form only after the approvals in §7. Omit unconfirmed cancellation, refund, child, pet, visitor, couple, smoking, alcohol, local-ID, and advance-payment policies across the site.
 
 ## 7. Enquiry form
 Potential fields, subject to owner approval:
@@ -133,7 +128,7 @@ Requirements:
 - Validate inputs and provide accessible labels.
 - Show clear success/error feedback.
 - Protect against spam.
-- Enable form delivery only after Nikosta approves the recipient and test destination. The public email and WhatsApp actions are independently approved contact channels.
+- Enable form delivery only after Nikosta approves the delivery method, recipient and non-production test destination. The public email and WhatsApp actions are independently approved contact channels.
 - Do not claim a reservation is confirmed when an enquiry is submitted.
 - Collect only necessary personal information. Agree on who receives and handles submissions before enabling delivery. Use synthetic data for form verification.
 
@@ -155,7 +150,7 @@ Requirements:
 - Unique page titles and meta descriptions.
 - Logical heading hierarchy and descriptive URLs.
 - Sitemap/robots configuration as appropriate.
-- Use verified facts and approved contact channels in metadata and structured data. Keep English and Hindi pages consistent.
+- Use verified facts and approved contact channels in English metadata and structured data.
 - No guaranteed ranking/traffic claims.
 
 ### Security and privacy
@@ -165,16 +160,30 @@ Requirements:
 - No production credentials or real guest data in development.
 
 ## 9. Acceptance criteria
-- Implement the approved release pages and sections. Nikosta decides whether an optional feature with missing inputs is omitted or required for release. Omitted features leave no broken links or public placeholders.
+- Deliver the seven approved primary pages. Approved photographs and genuine reviews are release dependencies for Gallery and Guest Reviews. Keep their routes, navigation links, and previews unpublished while the required content is pending. A launch with either page deferred requires a scope decision from Nikosta.
 - Responsive behaviour is verified across representative screen sizes.
-- English and Hindi content/navigation work as approved.
+- Pages, navigation, form labels, and metadata use English. Set the document language to `en`. The launch has no language selector, Hindi routes, or Hindi translations.
 - All public hotel facts are client-confirmed and approved.
 - No unverified checkbox items, policies, room features or testimonials are presented as facts.
 - Verify that published WhatsApp and email links use the approved destinations. Where calling is included, use a separately confirmed calling number. Check that the historical form email is absent from all public surfaces.
 - If enquiry form delivery is enabled, verify validation, feedback, and routing with synthetic submissions to an approved test destination.
-- If included, check that the directions link and any map embed resolve to the owner-confirmed pin. Publish gallery photos, reviews, and additional policies only when their respective inputs are approved.
+- Check that the directions link and any map embed resolve to the owner-confirmed pin. Publish gallery photos, reviews, and additional policies only when approved.
 - Run applicable accessibility, performance, SEO, security, and content checks. Report outcomes and any blocked checks.
 - Nikosta reviews and approves before release.
 
 ## 10. Open items
 Use the [facts register](confirmed-hotel-facts.md) and [discovery follow-ups](client-discovery-summary.md#12-priority-client-follow-up-list) to track **Pending Client Confirmation** items. Early design can proceed with internal placeholders. Resolve only the inputs needed for each approved feature before enabling it.
+
+## 11. Frontend architecture
+
+Build on the existing Next.js 16 App Router project in `website-code/` using React, strict TypeScript, Tailwind CSS, ESLint, and Node.js. Keep the existing Turbopack CSS setup and lockfile as the baseline.
+
+| Path | Responsibility |
+|---|---|
+| `src/app/` | The seven approved routes, shared layouts, global styles, and page metadata. |
+| `src/components/` | Shared site shell, enquiry actions, stay and facility cards, gallery, directions, and contact UI. |
+| `src/content/` | Structured approved hotel facts, route and navigation data, and English copy. Keep copy separate from reusable presentation so Hindi can be added in a future phase. |
+| `src/lib/` | Shared utilities where needed, such as building approved contact URLs. |
+| `public/assets/` | Approved web-ready assets listed in the [asset register](../project-assets/asset-register.md). |
+
+Prefer Server Components for layout, pages, and content. Use Client Components where browser interaction requires them, such as the mobile menu or an approved gallery interaction. Keep approved facts consistent across visible content and metadata. Follow the [implementation sequence](project-workflow.md#10-implementation-sequence).
