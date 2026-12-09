@@ -1,0 +1,458 @@
+.hero {
+  background: var(--forest-green);
+  color: var(--warm-ivory);
+}
+
+.heroInner {
+  display: grid;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  padding-block: clamp(2.75rem, 6vw, 5.5rem);
+}
+
+.hotelName {
+  margin-block-end: 1.125rem;
+  color: var(--light-gold);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.heroCopy h1 {
+  font-size: clamp(2.875rem, 6.5vw, 5.875rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.heroCopy h1 span {
+  display: block;
+  color: var(--light-gold);
+}
+
+.heroLead {
+  max-inline-size: 34ch;
+  margin-block: 1.375rem 1.625rem;
+  color: var(--muted-sage);
+  font-size: clamp(1rem, 1.55vw, 1.125rem);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.outlineLink,
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.875rem;
+  color: var(--forest-green);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.outlineLink {
+  justify-content: center;
+  border: 1px solid var(--forest-green);
+  border-radius: 0.25rem;
+  padding: 0.65rem 1.125rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.outlineLink:hover {
+  background: var(--muted-sage);
+}
+
+.textLink {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.textLink:hover {
+  text-decoration-thickness: 2px;
+}
+
+.inverseActions :global(.button-primary) {
+  border-color: var(--warm-ivory);
+  background: var(--warm-ivory);
+  color: var(--forest-green);
+}
+
+.inverseActions :global(.button-primary):hover {
+  border-color: var(--muted-sage);
+  background: var(--muted-sage);
+}
+
+.inverseActions .outlineLink {
+  border-color: var(--muted-sage);
+  color: var(--warm-ivory);
+}
+
+.inverseActions .outlineLink:hover {
+  background: color-mix(in srgb, var(--muted-sage) 12%, transparent);
+}
+
+.inverseActions a:focus-visible {
+  outline-color: var(--light-gold);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .outlineLink,
+  .inverseActions :global(.button-primary) {
+    transition: background-color 160ms ease, border-color 160ms ease;
+  }
+}
+
+.photoFrame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--light-gold);
+}
+
+.photoFrame img {
+  object-fit: cover;
+  object-position: center var(--photo-position, 63%);
+}
+
+.heroPhoto {
+  --photo-position: 66%;
+  aspect-ratio: 6 / 5;
+  border: 1px solid var(--champagne-gold);
+}
+
+.introduction,
+.accommodation,
+.facilities,
+.highlights,
+.gallery,
+.location,
+.enquiry {
+  padding-block: clamp(2.75rem, 6.1vw, 5.5rem);
+}
+
+.introduction,
+.facilities,
+.location {
+  background: var(--white);
+}
+
+.sectionTitle {
+  color: var(--forest-green);
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.introductionInner {
+  display: grid;
+  gap: 1rem clamp(2rem, 6vw, 6rem);
+}
+
+.introduction p {
+  max-inline-size: 57ch;
+  border-inline-start: 2px solid var(--champagne-gold);
+  padding-inline-start: 1.125rem;
+  font-size: clamp(1rem, 1.7vw, 1.1875rem);
+}
+
+.accommodation,
+.gallery,
+.enquiry {
+  background: var(--warm-ivory);
+}
+
+.sectionHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-end: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+.stayGrid {
+  display: grid;
+  gap: 1rem;
+}
+
+.stayCard {
+  overflow: hidden;
+  border: 1px solid var(--light-gold);
+  background: var(--white);
+}
+
+.flatCard {
+  border-color: var(--muted-sage);
+  background: var(--muted-sage);
+}
+
+.stayPhoto {
+  --photo-position: 68%;
+  aspect-ratio: 3 / 2;
+}
+
+.stayDetails {
+  padding: clamp(1.375rem, 3.4vw, 2.5rem);
+}
+
+.stayCard h3,
+.meetings h3 {
+  color: var(--forest-green);
+  font-size: clamp(1.5rem, 2.7vw, 2.125rem);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.stayCount {
+  display: flex;
+  align-items: baseline;
+  gap: 0.625rem;
+  margin-block-start: 0.875rem;
+  color: var(--forest-green);
+}
+
+.stayCount strong {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(3rem, 6.3vw, 5rem);
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+.flatDetails {
+  margin-block-start: 0.75rem;
+}
+
+.facilitiesInner,
+.highlightsInner,
+.locationInner,
+.enquiryInner {
+  display: grid;
+  gap: clamp(1.5rem, 5vw, 4rem);
+}
+
+.sectionHeading {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 1.125rem;
+}
+
+.facilityList {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(0.75rem, 3vw, 2.5rem);
+}
+
+.facilityList li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  border-block-start: 1px solid var(--light-gold);
+  padding-block: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.facilityList li::before {
+  flex: 0 0 0.375rem;
+  height: 0.375rem;
+  translate: 0 -0.125rem;
+  background: var(--champagne-gold);
+  content: "";
+}
+
+.facilityList li:nth-last-child(-n + 2) {
+  border-block-end: 1px solid var(--light-gold);
+}
+
+.facilitiesInner {
+  align-items: center;
+}
+
+.kitchenPhoto {
+  --photo-position: 56%;
+  border: 1px solid var(--light-gold);
+}
+
+.photoCaption {
+  margin-block-start: 0.5rem;
+  color: var(--charcoal);
+  font-size: 0.875rem;
+}
+
+.highlights {
+  background: var(--muted-sage);
+}
+
+.highlightsInner {
+  align-items: center;
+}
+
+.meetings h3 {
+  margin-block: 1.25rem 0.375rem;
+}
+
+.stayTimes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  color: var(--forest-green);
+}
+
+.stayTimes div {
+  border-block-start: 1px solid var(--champagne-gold);
+  padding-block-start: 0.875rem;
+}
+
+.stayTimes dt {
+  font-weight: 600;
+}
+
+.stayTimes dd {
+  margin-block-start: 0.375rem;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(1.375rem, 3.4vw, 2.75rem);
+  line-height: 1.1;
+}
+
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block-start: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+.galleryGrid figure:first-child {
+  grid-column: 1 / -1;
+}
+
+.galleryPhoto {
+  --photo-position: 65%;
+  aspect-ratio: 4 / 5;
+}
+
+.galleryGrid figure:first-child .galleryPhoto {
+  aspect-ratio: 3 / 2;
+}
+
+.locationInner {
+  align-items: center;
+}
+
+.locationArt {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-block-size: clamp(10rem, 23vw, 18rem);
+  overflow: hidden;
+  place-items: center;
+  border: 1px solid var(--light-gold);
+  background: var(--warm-ivory);
+}
+
+.locationArt::before,
+.locationArt::after {
+  position: absolute;
+  z-index: -1;
+  inline-size: clamp(8.5rem, 19vw, 15rem);
+  aspect-ratio: 1;
+  border: 1px solid var(--light-gold);
+  border-radius: 50%;
+  content: "";
+}
+
+.locationArt::after {
+  scale: 1.32;
+}
+
+.locationPin {
+  position: relative;
+  inline-size: clamp(3rem, 5.25vw, 4.75rem);
+  aspect-ratio: 1;
+  rotate: -45deg;
+  border-radius: 50% 50% 50% 0;
+  background: var(--forest-green);
+}
+
+.locationPin::after {
+  position: absolute;
+  inset: 33%;
+  border-radius: 50%;
+  background: var(--light-gold);
+  content: "";
+}
+
+.locationCopy p {
+  margin-block: 0.625rem 1.125rem;
+}
+
+.enquiryInner {
+  align-items: center;
+  border-block-start: 1px solid var(--champagne-gold);
+  padding: clamp(1.5rem, 4.8vw, 3.75rem);
+  background: var(--forest-green);
+  color: var(--warm-ivory);
+}
+
+.enquiryInner .sectionTitle {
+  color: inherit;
+  font-size: clamp(1.875rem, 3.9vw, 3.25rem);
+}
+
+.enquiryInner p {
+  margin-block-start: 0.625rem;
+  color: var(--muted-sage);
+}
+
+@media (min-width: 40rem) {
+  .stayGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 48rem) {
+  .heroInner {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  }
+
+  .heroPhoto {
+    aspect-ratio: 10 / 9;
+  }
+
+  .introductionInner,
+  .facilitiesInner,
+  .highlightsInner {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  }
+
+  .locationInner {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  }
+
+  .galleryGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .galleryGrid figure:first-child {
+    grid-column: auto;
+  }
+
+  .galleryGrid figure:first-child .galleryPhoto {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+@media (min-width: 64rem) {
+  .enquiryInner {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}

@@ -109,6 +109,16 @@
     padding-block: 0.875rem;
   }
 
+  .site-logo {
+    display: block;
+    inline-size: clamp(7.5rem, 19vw, 10.625rem);
+  }
+
+  .site-logo img {
+    width: 100%;
+    height: auto;
+  }
+
   .site-wordmark {
     display: inline-block;
     font-family: var(--font-playfair), Georgia, serif;

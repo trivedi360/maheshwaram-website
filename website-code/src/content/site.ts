@@ -6,6 +6,30 @@ export const hotel = {
   email: "maheshwaram2026@gmail.com",
   whatsappNumber,
   whatsappUrl: `https://wa.me/91${whatsappNumber}`,
+  directionsUrl: "https://maps.app.goo.gl/LKcBwA5hMfRDqbTT9",
+} as const;
+
+export const accommodation = {
+  rooms: 4,
+  flats: 5,
+  flatLayout: "2 BHK",
+  maxGuestsPerFlat: 8,
+} as const;
+
+export const facilities = [
+  "Parking",
+  "Reception/help desk",
+  "Lift",
+  "Power backup",
+  "Kitchen",
+  "Sofa",
+  "Refrigerator",
+  "Food service",
+] as const;
+
+export const stayTimes = {
+  checkIn: { label: "12:00 PM", time: "12:00" },
+  checkOut: { label: "11:00 AM", time: "11:00" },
 } as const;
 
 export const sitePages = {
@@ -23,7 +47,6 @@ export const publishedPages = Object.values(sitePages).filter(
 );
 
 export const siteCopy = {
-  homePreparation: "Our website is being prepared.",
   pagePreparation: "This page is being prepared.",
   whatsappAction: "Enquire on WhatsApp",
 } as const;
