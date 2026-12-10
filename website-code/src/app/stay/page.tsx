@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PropertyPhoto } from "@/components/property-photo";
+import { ScrollReveal } from "@/components/scroll-reveal";
 import { StayTimes } from "@/components/stay-times";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 import { propertyPhotos } from "@/content/property-photos";
@@ -26,21 +27,25 @@ export default function StayPage() {
         </div>
       </section>
       <section className={`site-container ${styles.stayFeatures}`} aria-label="Accommodation options">
-        <article className={styles.stayFeature}>
-          <PropertyPhoto photo={propertyPhotos.room} className={styles.roomPhoto} sizes={photoSizes} priority />
-          <div className={styles.stayFeatureCopy}>
-            <h2 className="section-title">Rooms</h2>
-            <p>The hotel has {accommodation.rooms} guest rooms. Ask the hotel about a room for your dates.</p>
-            <WhatsAppLink label="Enquire about rooms" />
-          </div>
+        <article>
+          <ScrollReveal className={styles.stayFeature} stagger slow>
+            <PropertyPhoto photo={propertyPhotos.room} className={styles.roomPhoto} sizes={photoSizes} priority />
+            <div className={styles.stayFeatureCopy}>
+              <h2 className="section-title">Rooms</h2>
+              <p>The hotel has {accommodation.rooms} guest rooms. Ask the hotel about a room for your dates.</p>
+              <WhatsAppLink label="Enquire about rooms" />
+            </div>
+          </ScrollReveal>
         </article>
-        <article className={`${styles.stayFeature} ${styles.flatFeature}`}>
-          <PropertyPhoto photo={propertyPhotos.flat} className={styles.flatPhoto} sizes={photoSizes} />
-          <div className={styles.stayFeatureCopy}>
-            <h2 className="section-title">Furnished flats</h2>
-            <p>All {accommodation.flats} flats are fully furnished {accommodation.flatLayout} units. Each flat accommodates up to {accommodation.maxGuestsPerFlat} guests.</p>
-            <WhatsAppLink label="Enquire about flats" />
-          </div>
+        <article>
+          <ScrollReveal className={`${styles.stayFeature} ${styles.flatFeature}`} stagger slow>
+            <PropertyPhoto photo={propertyPhotos.flat} className={styles.flatPhoto} sizes={photoSizes} />
+            <div className={styles.stayFeatureCopy}>
+              <h2 className="section-title">Furnished flats</h2>
+              <p>All {accommodation.flats} flats are fully furnished {accommodation.flatLayout} units. Each flat accommodates up to {accommodation.maxGuestsPerFlat} guests.</p>
+              <WhatsAppLink label="Enquire about flats" />
+            </div>
+          </ScrollReveal>
         </article>
       </section>
       <section className={`dark-panel ${styles.arrival}`} aria-labelledby="arrival-title">

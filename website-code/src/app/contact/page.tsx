@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ScrollReveal } from "@/components/scroll-reveal";
 import { SiteIcon } from "@/components/site-icon";
 import { hotel, sitePages } from "@/content/site";
 import styles from "../inner-pages.module.css";
@@ -18,7 +19,7 @@ export default function ContactPage() {
           <h1 id="contact-title" className="page-title">Get in <em>touch.</em></h1>
           <p>Contact the hotel about rooms, furnished flats or the meeting space.</p>
         </div>
-        <div className={styles.contactChannels}>
+        <ScrollReveal className={styles.contactChannels} effect="fade" stagger>
           <a className={`${styles.contactCard} ${styles.whatsappCard}`} href={hotel.whatsappUrl}>
             <span className={styles.contactIcon}><SiteIcon name="chat" /></span>
             <h2>WhatsApp</h2>
@@ -31,7 +32,7 @@ export default function ContactPage() {
             <p>{hotel.email}</p>
             <span className={styles.channelAction}>Write to the hotel <SiteIcon name="arrow" /></span>
           </a>
-        </div>
+        </ScrollReveal>
         <div className={styles.contactLocation}>
           <p><SiteIcon name="pin" /> {hotel.location}, India</p>
           <Link className="text-link" href={sitePages.location.href}>Find the hotel <SiteIcon name="arrow" /></Link>

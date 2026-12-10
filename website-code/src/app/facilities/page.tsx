@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { FacilityList } from "@/components/facility-list";
 import { PropertyPhoto } from "@/components/property-photo";
+import { ScrollReveal } from "@/components/scroll-reveal";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 import { propertyPhotos } from "@/content/property-photos";
 import { hotel, sitePages } from "@/content/site";
@@ -18,7 +19,9 @@ export default function FacilitiesPage() {
         <div className={`site-container ${styles.facilityFeature}`}>
           <div className={styles.facilityCopy}>
             <h1 className="page-title" id="facilities-title">Facilities <em>&amp; amenities</em></h1>
-            <FacilityList />
+            <ScrollReveal effect="fade">
+              <FacilityList />
+            </ScrollReveal>
           </div>
           <figure className={styles.kitchenFrame}>
             <PropertyPhoto photo={propertyPhotos.kitchen} className={styles.kitchenPhoto} sizes="(min-width: 85rem) 31rem, (min-width: 48rem) 40vw, 92vw" priority />
@@ -28,10 +31,10 @@ export default function FacilitiesPage() {
       </section>
       <section className={styles.meeting} aria-labelledby="meeting-title">
         <div className={`site-container ${styles.meetingInner}`}>
-          <div>
+          <ScrollReveal effect="fade">
             <h2 className="section-title" id="meeting-title">Meeting space</h2>
             <p>Guests can conduct meetings at the property. Contact the hotel for details.</p>
-          </div>
+          </ScrollReveal>
           <WhatsAppLink label="Enquire about meetings" />
         </div>
       </section>

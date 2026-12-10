@@ -17,7 +17,7 @@
 }
 
 .stayIntro > p,
-.locationDetails > p:not(:global(.eyebrow)),
+.locationIntro > p:not(:global(.eyebrow)),
 .contactIntro > p:not(:global(.eyebrow)) {
   max-inline-size: 40ch;
   font-size: clamp(1rem, 1.65vw, 1.2rem);
@@ -117,21 +117,21 @@
   background: linear-gradient(180deg, var(--warm-ivory) 58%, var(--baby-pink) 58%);
 }
 
-.locationDetails > :global(.eyebrow),
+.locationIntro > :global(.eyebrow),
 .contactLocation p {
   display: flex;
   align-items: center;
   gap: 0.55rem;
 }
 
-.locationDetails > :global(.eyebrow) svg,
+.locationIntro > :global(.eyebrow) svg,
 .contactLocation svg {
   flex: none;
   inline-size: 1.125rem;
   block-size: 1.125rem;
 }
 
-.locationDetails > p:not(:global(.eyebrow)) {
+.locationIntro > p:not(:global(.eyebrow)) {
   margin-block: 1rem 1.3rem;
 }
 
@@ -143,11 +143,24 @@
 }
 
 .mapFrame {
+  position: relative;
   min-inline-size: 0;
   block-size: clamp(17rem, 44vw, 35rem);
-  border: 1px solid var(--deep-burgundy);
+  border: 1px solid transparent;
   padding: 0.5rem;
   background: var(--warm-ivory);
+}
+
+.mapFrameOutline {
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+}
+
+.mapFrameOutline > span {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--deep-burgundy);
 }
 
 .mapFrame iframe {
@@ -245,6 +258,16 @@
   margin: 1.5rem auto 0;
   border-block-start: 1px solid var(--rule);
   padding-block-start: 0.65rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .facilityCopy h1,
+  .locationIntro,
+  .contactIntro {
+    --inner-reveal: scroll-reveal;
+    --reveal-distance: 0px;
+    animation: var(--inner-reveal) var(--motion-duration-reveal) var(--motion-ease-enter);
+  }
 }
 
 @media (min-width: 40rem) {

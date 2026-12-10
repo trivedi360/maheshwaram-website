@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ScrollReveal } from "@/components/scroll-reveal";
 import { SiteIcon } from "@/components/site-icon";
 import { hotel, sitePages } from "@/content/site";
 import styles from "../inner-pages.module.css";
@@ -14,9 +15,11 @@ export default function LocationPage() {
     <section className={styles.locationOpening} aria-labelledby="location-title">
       <div className={`site-container ${styles.locationLayout}`}>
         <div className={styles.locationDetails}>
-          <p className="eyebrow"><SiteIcon name="pin" /> {hotel.location}, India</p>
-          <h1 id="location-title" className="page-title">Find <em>the hotel.</em></h1>
-          <p>Get directions to {hotel.name} using the hotel’s Google Maps pin.</p>
+          <div className={styles.locationIntro}>
+            <p className="eyebrow"><SiteIcon name="pin" /> {hotel.location}, India</p>
+            <h1 id="location-title" className="page-title">Find <em>the hotel.</em></h1>
+            <p>Get directions to {hotel.name} using the hotel’s Google Maps pin.</p>
+          </div>
           <a className="button-primary" href={hotel.directionsUrl}>
             Get directions <SiteIcon name="external" />
           </a>
@@ -25,6 +28,9 @@ export default function LocationPage() {
           </Link>
         </div>
         <div className={styles.mapFrame}>
+          <ScrollReveal className={styles.mapFrameOutline} effect="fade">
+            <span aria-hidden="true" />
+          </ScrollReveal>
           <iframe
             title={`Google Maps location of ${hotel.name}`}
             src={hotel.mapEmbedUrl}
