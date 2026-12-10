@@ -496,7 +496,7 @@
 
     [data-reveal-active]:not([data-reveal-stagger]),
     [data-reveal-active][data-reveal-stagger] > * {
-      animation: scroll-reveal var(--reveal-duration) var(--motion-ease-enter);
+      animation: scroll-reveal var(--reveal-duration) var(--motion-ease-enter) backwards;
     }
 
     [data-reveal-active][data-reveal-stagger] > :nth-child(2) {

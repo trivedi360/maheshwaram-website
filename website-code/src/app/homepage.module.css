@@ -355,24 +355,10 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .heroCopy {
+  .heroCopy h1 {
     --hero-reveal: scroll-reveal;
-  }
-
-  .heroCopy h1,
-  .heroLead,
-  .heroCopy .actions {
     --reveal-distance: var(--motion-distance-small);
     animation: var(--hero-reveal) var(--motion-duration-reveal) var(--motion-ease-enter);
-  }
-
-  .heroLead {
-    animation-delay: var(--motion-delay-step);
-  }
-
-  .heroCopy .actions {
-    --reveal-distance: 0px;
-    animation-delay: calc(2 * var(--motion-delay-step));
   }
 
   .heroPhoto img {
@@ -390,7 +376,7 @@
   }
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .galleryPhoto img {
     transition: transform var(--motion-duration-photo) var(--motion-ease-standard);
   }

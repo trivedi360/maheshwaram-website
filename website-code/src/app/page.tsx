@@ -123,13 +123,13 @@ export default function Home() {
       </section>
 
       <section className={`dark-panel ${styles.highlights}`} aria-labelledby="highlights-title">
-        <ScrollReveal className={`site-container ${styles.highlightsInner}`} effect="fade">
+        <div className={`site-container ${styles.highlightsInner}`}>
           <div>
             <h2 className="section-title" id="highlights-title">Plan your <em>arrival.</em></h2>
             <p>Guests can also enquire with the hotel about using the meeting space.</p>
           </div>
           <StayTimes />
-        </ScrollReveal>
+        </div>
       </section>
 
       <section className={styles.gallery} aria-labelledby="photo-preview-title">
@@ -165,7 +165,7 @@ export default function Home() {
       </section>
 
       <section className={`dark-panel ${styles.enquiry}`} aria-labelledby="enquiry-title">
-        <ScrollReveal className={`site-container ${styles.enquiryInner}`} effect="fade">
+        <div className={`site-container ${styles.enquiryInner}`}>
           <div>
             <h2 className="section-title" id="enquiry-title">Enquire about <em>your stay.</em></h2>
             <p>Contact the hotel about rooms, furnished flats or the meeting space.</p>
@@ -174,7 +174,7 @@ export default function Home() {
             <WhatsAppLink />
             <Link className="button-outline" href={sitePages.contact.href}>Contact the hotel</Link>
           </div>
-        </ScrollReveal>
+        </div>
       </section>
     </>
   );
