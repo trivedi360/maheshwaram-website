@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FacilityList } from "@/components/facility-list";
 import { PropertyPhoto } from "@/components/property-photo";
+import { ScrollReveal } from "@/components/scroll-reveal";
 import { SiteIcon } from "@/components/site-icon";
 import { StayTimes } from "@/components/stay-times";
 import { WhatsAppLink } from "@/components/whatsapp-link";
@@ -49,14 +50,14 @@ export default function Home() {
       </section>
 
       <section className={styles.introduction} aria-labelledby="about-title">
-        <div className="site-container">
+        <ScrollReveal className="site-container" effect="fade">
           <h2 className="section-title" id="about-title">Welcome to <em>Maheshwaram Palace.</em></h2>
           <span className={styles.ornament} aria-hidden="true" />
           <p>
             {hotel.name} offers rooms and fully furnished flats in {hotel.location}.
             Parking, a lift, and a reception/help desk are available at the property.
           </p>
-        </div>
+        </ScrollReveal>
       </section>
 
       <section className={styles.accommodation} aria-labelledby="accommodation-title">
@@ -69,27 +70,31 @@ export default function Home() {
           </div>
           <div className={styles.stayGrid}>
             <article className={styles.roomCard}>
-              <PropertyPhoto
-                photo={propertyPhotos.room}
-                className={styles.roomPhoto}
-                sizes="(min-width: 85rem) 42rem, (min-width: 48rem) 49vw, 90vw"
-              />
-              <div className={styles.stayDetails}>
-                <h3>Rooms</h3>
-                <p>{accommodation.rooms} guest rooms</p>
-              </div>
+              <ScrollReveal stagger slow>
+                <PropertyPhoto
+                  photo={propertyPhotos.room}
+                  className={styles.roomPhoto}
+                  sizes="(min-width: 85rem) 42rem, (min-width: 48rem) 49vw, 90vw"
+                />
+                <div className={styles.stayDetails}>
+                  <h3>Rooms</h3>
+                  <p>{accommodation.rooms} guest rooms</p>
+                </div>
+              </ScrollReveal>
             </article>
             <article className={styles.flatCard}>
-              <PropertyPhoto
-                photo={propertyPhotos.flat}
-                className={styles.flatPhoto}
-                sizes="(min-width: 85rem) 34rem, (min-width: 48rem) 39vw, 90vw"
-              />
-              <div className={styles.stayDetails}>
-                <h3>Fully furnished flats</h3>
-                <p>{accommodation.flats} flats · {accommodation.flatLayout} per flat</p>
-                <p>Up to {accommodation.maxGuestsPerFlat} guests per flat</p>
-              </div>
+              <ScrollReveal stagger slow>
+                <PropertyPhoto
+                  photo={propertyPhotos.flat}
+                  className={styles.flatPhoto}
+                  sizes="(min-width: 85rem) 34rem, (min-width: 48rem) 39vw, 90vw"
+                />
+                <div className={styles.stayDetails}>
+                  <h3>Fully furnished flats</h3>
+                  <p>{accommodation.flats} flats · {accommodation.flatLayout} per flat</p>
+                  <p>Up to {accommodation.maxGuestsPerFlat} guests per flat</p>
+                </div>
+              </ScrollReveal>
             </article>
           </div>
         </div>
@@ -98,8 +103,10 @@ export default function Home() {
       <section className={styles.facilities} aria-labelledby="facilities-title">
         <div className={`site-container ${styles.facilitiesInner}`}>
           <div className={styles.facilitiesCopy}>
-            <h2 className="section-title" id="facilities-title">Facilities <em>&amp; amenities.</em></h2>
-            <FacilityList />
+            <ScrollReveal className={styles.facilitiesReveal} effect="fade" stagger>
+              <h2 className="section-title" id="facilities-title">Facilities <em>&amp; amenities.</em></h2>
+              <FacilityList />
+            </ScrollReveal>
             <Link className="text-link" href={sitePages.facilities.href}>
               View facilities <SiteIcon name="arrow" />
             </Link>
@@ -116,13 +123,13 @@ export default function Home() {
       </section>
 
       <section className={`dark-panel ${styles.highlights}`} aria-labelledby="highlights-title">
-        <div className={`site-container ${styles.highlightsInner}`}>
+        <ScrollReveal className={`site-container ${styles.highlightsInner}`} effect="fade">
           <div>
             <h2 className="section-title" id="highlights-title">Plan your <em>arrival.</em></h2>
             <p>Guests can also enquire with the hotel about using the meeting space.</p>
           </div>
           <StayTimes />
-        </div>
+        </ScrollReveal>
       </section>
 
       <section className={styles.gallery} aria-labelledby="photo-preview-title">
@@ -140,7 +147,7 @@ export default function Home() {
       </section>
 
       <section className={styles.location} aria-labelledby="location-title">
-        <div className={`site-container ${styles.locationInner}`}>
+        <ScrollReveal className={`site-container ${styles.locationInner}`} effect="fade" stagger>
           <div className={styles.locationArt} aria-hidden="true">
             <SiteIcon name="pin" />
           </div>
@@ -154,11 +161,11 @@ export default function Home() {
               </a>
             </div>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       <section className={`dark-panel ${styles.enquiry}`} aria-labelledby="enquiry-title">
-        <div className={`site-container ${styles.enquiryInner}`}>
+        <ScrollReveal className={`site-container ${styles.enquiryInner}`} effect="fade">
           <div>
             <h2 className="section-title" id="enquiry-title">Enquire about <em>your stay.</em></h2>
             <p>Contact the hotel about rooms, furnished flats or the meeting space.</p>
@@ -167,7 +174,7 @@ export default function Home() {
             <WhatsAppLink />
             <Link className="button-outline" href={sitePages.contact.href}>Contact the hotel</Link>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
     </>
   );

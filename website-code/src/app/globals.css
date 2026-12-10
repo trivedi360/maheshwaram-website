@@ -13,6 +13,16 @@
   --page-gutter: clamp(1.25rem, 5vw, 4.75rem);
   --section-space: clamp(3.25rem, 7.5vw, 7.5rem);
   --rule: color-mix(in srgb, var(--deep-burgundy) 24%, transparent);
+  --motion-duration-control: 160ms;
+  --motion-duration-nav: 180ms;
+  --motion-duration-photo: 280ms;
+  --motion-duration-reveal: 360ms;
+  --motion-duration-image-reveal: 480ms;
+  --motion-delay-step: 40ms;
+  --motion-ease-standard: ease;
+  --motion-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-distance-small: 8px;
+  --motion-distance-standard: 12px;
 }
 
 @theme inline {
@@ -462,11 +472,57 @@
 
   @media (prefers-reduced-motion: no-preference) {
     :is(.button-primary, .button-outline, .menu-toggle, .navigation-link) {
-      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+      transition: background-color var(--motion-duration-control) var(--motion-ease-standard),
+        border-color var(--motion-duration-control) var(--motion-ease-standard),
+        color var(--motion-duration-control) var(--motion-ease-standard);
     }
 
     .desktop-navigation .navigation-link::after {
-      transition: transform 180ms ease;
+      transition: transform var(--motion-duration-nav) var(--motion-ease-standard);
     }
+
+    [data-reveal-active] {
+      --reveal-duration: var(--motion-duration-reveal);
+      --reveal-distance: 0px;
+    }
+
+    [data-reveal-active][data-reveal="rise"] {
+      --reveal-distance: var(--motion-distance-small);
+    }
+
+    [data-reveal-active][data-reveal-slow] {
+      --reveal-duration: var(--motion-duration-image-reveal);
+    }
+
+    [data-reveal-active]:not([data-reveal-stagger]),
+    [data-reveal-active][data-reveal-stagger] > * {
+      animation: scroll-reveal var(--reveal-duration) var(--motion-ease-enter);
+    }
+
+    [data-reveal-active][data-reveal-stagger] > :nth-child(2) {
+      animation-delay: var(--motion-delay-step);
+    }
+
+    [data-reveal-active][data-reveal-stagger] > :nth-child(n + 3) {
+      animation-delay: calc(2 * var(--motion-delay-step));
+    }
+
+    @media (min-width: 48rem) {
+      [data-reveal-active][data-reveal="rise"] {
+        --reveal-distance: var(--motion-distance-standard);
+      }
+    }
+  }
+}
+
+@keyframes scroll-reveal {
+  from {
+    opacity: 0.92;
+    translate: 0 var(--reveal-distance);
+  }
+
+  to {
+    opacity: 1;
+    translate: none;
   }
 }

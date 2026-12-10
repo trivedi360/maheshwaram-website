@@ -169,7 +169,7 @@
   gap: clamp(1.75rem, 5vw, 5rem);
 }
 
-.facilitiesCopy > :global(.facility-list) {
+.facilitiesReveal > :global(.facility-list) {
   margin-block: 1.5rem 0.6rem;
 }
 
@@ -354,9 +354,45 @@
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .heroCopy {
+    --hero-reveal: scroll-reveal;
+  }
+
+  .heroCopy h1,
+  .heroLead,
+  .heroCopy .actions {
+    --reveal-distance: var(--motion-distance-small);
+    animation: var(--hero-reveal) var(--motion-duration-reveal) var(--motion-ease-enter);
+  }
+
+  .heroLead {
+    animation-delay: var(--motion-delay-step);
+  }
+
+  .heroCopy .actions {
+    --reveal-distance: 0px;
+    animation-delay: calc(2 * var(--motion-delay-step));
+  }
+
+  .heroPhoto img {
+    animation: hero-photo-settle var(--motion-duration-image-reveal) var(--motion-ease-enter);
+  }
+
+  @keyframes hero-photo-settle {
+    from {
+      scale: 1.02;
+    }
+
+    to {
+      scale: 1;
+    }
+  }
+}
+
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .galleryPhoto img {
-    transition: transform 280ms ease;
+    transition: transform var(--motion-duration-photo) var(--motion-ease-standard);
   }
 
   .galleryGrid figure:hover img {
