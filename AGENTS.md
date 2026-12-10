@@ -38,7 +38,7 @@ The client discovery form gathers information about wider digital setup; it does
 ## Development rules
 - Inspect the repository and existing code before changing anything.
 - Follow the technology stack and conventions approved by Nikosta. For the first implementation task, use the source location and branch baseline Nikosta assigns.
-- Follow the Contemporary Premium design tokens and typography in `project-docs/design-guidelines.md`.
+- Follow the approved design tokens and typography in `project-docs/design-guidelines.md`.
 - Do not add major dependencies or change architecture without approval.
 - Make only task-related changes; do not overwrite unrelated work.
 - Use reusable components, semantic HTML, responsive layouts, accessible controls, and optimised authentic imagery.

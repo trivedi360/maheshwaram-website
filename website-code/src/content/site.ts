@@ -7,6 +7,8 @@ export const hotel = {
   whatsappNumber,
   whatsappUrl: `https://wa.me/91${whatsappNumber}`,
   directionsUrl: "https://maps.app.goo.gl/LKcBwA5hMfRDqbTT9",
+  // The marker matches the coordinates in the owner-approved directions link.
+  mapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m3!2m1!1s26.5929202,85.482723!6i16",
 } as const;
 
 export const accommodation = {
@@ -25,6 +27,7 @@ export const facilities = [
   "Sofa",
   "Refrigerator",
   "Food service",
+  "Meeting space",
 ] as const;
 
 export const stayTimes = {
@@ -45,8 +48,3 @@ export const sitePages = {
 export const publishedPages = Object.values(sitePages).filter(
   (page) => page.published,
 );
-
-export const siteCopy = {
-  pagePreparation: "This page is being prepared.",
-  whatsappAction: "Enquire on WhatsApp",
-} as const;

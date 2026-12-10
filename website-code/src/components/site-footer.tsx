@@ -9,7 +9,7 @@ export function SiteFooter() {
           <Link className="site-wordmark" href={sitePages.home.href}>
             {hotel.name}
           </Link>
-          <p>{hotel.location}</p>
+          <a className="footer-location" href={hotel.directionsUrl}>{hotel.location}, India</a>
         </div>
 
         <nav aria-labelledby="footer-navigation-title">

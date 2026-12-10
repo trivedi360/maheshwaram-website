@@ -1,0 +1,304 @@
+.stayOpening {
+  border-block-end: 1px solid var(--rule);
+  padding-block: clamp(3rem, 6.7vw, 6rem);
+  background: var(--baby-pink);
+}
+
+.stayIntro {
+  display: grid;
+  align-items: end;
+  gap: 1rem 3rem;
+}
+
+.stayIntro h1,
+.locationDetails h1,
+.contactIntro h1 {
+  margin-block-start: 0.6rem;
+}
+
+.stayIntro > p,
+.locationDetails > p:not(:global(.eyebrow)),
+.contactIntro > p:not(:global(.eyebrow)) {
+  max-inline-size: 40ch;
+  font-size: clamp(1rem, 1.65vw, 1.2rem);
+}
+
+.stayFeatures {
+  display: grid;
+  gap: clamp(2.75rem, 7vw, 6rem);
+  padding-block: var(--section-space);
+}
+
+.stayFeature,
+.facilityFeature,
+.locationLayout,
+.arrivalInner,
+.meetingInner {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.5rem, 4.5vw, 4.5rem);
+}
+
+.roomPhoto,
+.flatPhoto {
+  --photo-position: 50% 70%;
+  aspect-ratio: 1.33;
+}
+
+.roomPhoto {
+  border-start-start-radius: clamp(3.2rem, 8vw, 7rem);
+}
+
+.flatPhoto {
+  border-start-end-radius: clamp(3.2rem, 8vw, 7rem);
+}
+
+.stayFeatureCopy p,
+.meetingInner p {
+  max-inline-size: 38ch;
+  margin-block: 0.9rem 1.25rem;
+}
+
+.arrival,
+.meeting {
+  padding-block: clamp(2.5rem, 5.5vw, 5rem);
+}
+
+.facilitiesOpening {
+  padding-block: var(--section-space);
+  background: var(--white);
+}
+
+.facilityCopy h1 {
+  margin-block-end: clamp(1.35rem, 4vw, 3rem);
+}
+
+.facilityCopy h1 em {
+  display: block;
+}
+
+.kitchenFrame {
+  min-inline-size: 0;
+  padding-inline: 0.6rem;
+  border-inline: 1px solid var(--soft-champagne);
+}
+
+.kitchenPhoto {
+  --photo-position: 50% 61%;
+  aspect-ratio: 1.22;
+  border-radius: 3rem 3rem 0.1rem 0.1rem;
+}
+
+.kitchenFrame figcaption {
+  padding-block-start: 0.6rem;
+  font-size: 0.875rem;
+}
+
+.meeting {
+  border-block-start: 1px solid var(--rule);
+  background: var(--baby-pink);
+}
+
+.meetingInner p {
+  margin-block-end: 0;
+}
+
+.meetingInner > a {
+  justify-self: start;
+}
+
+.locationOpening,
+.contactOpening {
+  flex: 1;
+  padding-block: var(--section-space);
+}
+
+.locationOpening {
+  background: linear-gradient(180deg, var(--warm-ivory) 58%, var(--baby-pink) 58%);
+}
+
+.locationDetails > :global(.eyebrow),
+.contactLocation p {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.locationDetails > :global(.eyebrow) svg,
+.contactLocation svg {
+  flex: none;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+}
+
+.locationDetails > p:not(:global(.eyebrow)) {
+  margin-block: 1rem 1.3rem;
+}
+
+.locationDetails > :global(.text-link) {
+  display: flex;
+  justify-content: flex-start;
+  inline-size: fit-content;
+  margin-block-start: 0.3rem;
+}
+
+.mapFrame {
+  min-inline-size: 0;
+  block-size: clamp(17rem, 44vw, 35rem);
+  border: 1px solid var(--deep-burgundy);
+  padding: 0.5rem;
+  background: var(--warm-ivory);
+}
+
+.mapFrame iframe {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+  background: var(--white);
+}
+
+.contactOpening {
+  background: linear-gradient(180deg, var(--baby-pink) 0 48%, var(--warm-ivory) 48%);
+}
+
+.contactIntro {
+  text-align: center;
+}
+
+.contactIntro p:last-child {
+  margin: 1.15rem auto 0;
+}
+
+.contactChannels {
+  display: grid;
+  gap: 1rem;
+  max-inline-size: 59rem;
+  margin: clamp(1.8rem, 5vw, 4rem) auto 0;
+}
+
+.contactCard {
+  display: grid;
+  justify-items: start;
+  border: 1px solid var(--rule);
+  border-radius: 3rem 0.125rem 0.125rem;
+  padding: clamp(1.3rem, 4vw, 3rem);
+  background: var(--white);
+  color: var(--deep-burgundy);
+  overflow-wrap: anywhere;
+}
+
+.whatsappCard {
+  border-color: var(--deep-burgundy);
+  background: var(--deep-burgundy);
+  color: var(--warm-ivory);
+}
+
+.contactIcon {
+  display: grid;
+  place-items: center;
+  inline-size: 2.8rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--soft-champagne);
+  border-radius: 50%;
+}
+
+.contactCard h2 {
+  margin-block-start: 0.9rem;
+  font-size: clamp(2.35rem, 4.7vw, 4rem);
+  font-weight: 650;
+  line-height: 1;
+}
+
+.contactCard p {
+  margin-block: 0.46rem 1.05rem;
+}
+
+.channelAction {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  border-block-start: 1px solid var(--soft-champagne);
+  padding-block-start: 0.65rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.channelAction svg {
+  flex: none;
+  inline-size: 1.05rem;
+  block-size: 1.05rem;
+}
+
+.contactCard:hover .channelAction {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.contactLocation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1.2rem;
+  max-inline-size: 59rem;
+  margin: 1.5rem auto 0;
+  border-block-start: 1px solid var(--rule);
+  padding-block-start: 0.65rem;
+}
+
+@media (min-width: 40rem) {
+  .contactChannels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 48rem) {
+  .stayIntro,
+  .arrivalInner {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+
+  .stayFeature {
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+  }
+
+  .flatFeature {
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  }
+
+  .flatFeature .flatPhoto {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .flatFeature .stayFeatureCopy {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .facilityFeature {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  }
+
+  .kitchenPhoto {
+    aspect-ratio: 0.88;
+    border-radius: 48% 48% 0.1rem 0.1rem / 32% 32% 0.1rem 0.1rem;
+  }
+
+  .meetingInner {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .locationOpening {
+    background: linear-gradient(90deg, var(--warm-ivory) 60%, var(--baby-pink) 60%);
+  }
+
+  .locationLayout {
+    grid-template-columns: minmax(0, 0.77fr) minmax(0, 1.23fr);
+  }
+
+  .locationDetails h1 em {
+    display: block;
+  }
+}

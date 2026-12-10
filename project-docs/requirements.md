@@ -14,7 +14,7 @@ Phase 1 website work:
 - Website planning, UI and implementation.
 - Seven approved primary pages with responsive desktop, tablet, and mobile layouts.
 - English-only launch with content and components organized to support Hindi later. Hindi translations, a language selector, and internationalisation dependencies are outside Phase 1.
-- The approved [Contemporary Premium design system](design-guidelines.md).
+- The approved [website design system](design-guidelines.md).
 - Approved hotel information and accommodation presentation.
 - Facilities and services content, including the confirmed meeting space.
 - Gallery when authentic, approved property photographs are available.

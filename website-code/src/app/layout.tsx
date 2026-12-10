@@ -1,20 +1,25 @@
 import type { Metadata } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import localFont from "next/font/local";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { hotel } from "@/content/site";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
+const dmSans = localFont({
+  src: "./fonts/dm-sans.woff2",
+  variable: "--font-dm-sans",
+  weight: "400 800",
   display: "swap",
 });
 
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
+const cormorant = localFont({
+  src: [
+    { path: "./fonts/cormorant-garamond-regular.woff2", weight: "400 700", style: "normal" },
+    { path: "./fonts/cormorant-garamond-italic.woff2", weight: "400 700", style: "italic" },
+  ],
+  variable: "--font-cormorant",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
 export const metadata: Metadata = {
@@ -22,12 +27,12 @@ export const metadata: Metadata = {
     default: `${hotel.name} | ${hotel.location}`,
     template: `%s | ${hotel.name}`,
   },
-  description: `${hotel.name} in ${hotel.location}. Contact the hotel by WhatsApp or email while the website is being prepared.`,
+  description: `${hotel.name} in ${hotel.location}. Explore rooms, furnished flats and facilities, and contact the hotel about your stay.`,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
+    <html lang="en" className={`${dmSans.variable} ${cormorant.variable}`}>
       <body className="flex min-h-dvh flex-col antialiased">
         <a className="skip-link" href="#main-content">Skip to content</a>
         <SiteHeader />

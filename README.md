@@ -9,7 +9,7 @@ Official website project for **Hotel Maheshwaram Palace**, Sitamarhi, Bihar, Ind
 1. Read [AGENTS.md](AGENTS.md) for shared rules and restrictions.
 2. Use the [facts register](project-docs/confirmed-hotel-facts.md) for current hotel information and the [discovery summary](project-docs/client-discovery-summary.md) for form evidence and follow-ups.
 3. Read the [requirements](project-docs/requirements.md) and [website structure](project-docs/website-structure.md) for scope and pages.
-4. Read the [Contemporary Premium design guidelines](project-docs/design-guidelines.md) and [asset register](project-assets/asset-register.md) before UI and imagery work.
+4. Read the [Rose & Burgundy design guidelines](project-docs/design-guidelines.md) and [asset register](project-assets/asset-register.md) before UI and imagery work.
 5. Consult the [project workflow](project-docs/project-workflow.md), [handoff register](project-docs/agent-handoffs.md), and relevant file under `agent-instructions/` before an assigned task.
 
 ## Important accuracy note

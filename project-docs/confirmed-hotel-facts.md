@@ -66,7 +66,7 @@ Railway station pickup/drop is **Pending Client Confirmation**, including availa
 ## 8. Design and branding
 
 - **Owner-confirmed** — The hotel logo is supplied as `MP Hotel Luxury Brand Asset Sheet.png`. Use the [design guidelines](design-guidelines.md) for selection and preparation of web-ready variants.
-- Nikosta owns website design. The approved direction is **Contemporary Premium**, with the palette and typography recorded in the [design guidelines](design-guidelines.md).
+- Nikosta owns website design. The approved direction, palette and typography are recorded in the [design guidelines](design-guidelines.md).
 
 ## 9. Strict publication rule
 

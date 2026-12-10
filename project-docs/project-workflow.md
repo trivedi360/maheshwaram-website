@@ -87,7 +87,7 @@ This plan uses the existing `website-code/` app on `feature/website-v1`. Start S
 ### Stage 1 — Foundation and design system
 
 - Verify the starter and its existing local scripts. Keep the Next.js App Router, TypeScript, ESLint, and Tailwind setup as the baseline.
-- Set up the approved colour tokens and global styles, Playfair Display and Inter, responsive containers and spacing, and reusable button, link, and focus styles.
+- Set up the approved colour tokens, typography, global styles, responsive containers and spacing, and reusable button, link, and focus styles. Use the [design guidelines](design-guidelines.md) for the current palette and typefaces.
 - Build the shared header, English navigation, mobile menu, footer, and WhatsApp enquiry action. Derive navigation from the approved routes and their publication status. Prepare approved MP HOTEL logo variants for the shared shell.
 - Set the document language to `en` and keep English copy and hotel facts separate from the reusable UI for future Hindi support. Review the shared shell at mobile, tablet, and desktop sizes before building out pages.
 

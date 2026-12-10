@@ -124,7 +124,7 @@ export function SiteNavigation() {
     <>
       <nav className="desktop-navigation" aria-label="Main">
         <NavigationLinks pathname={pathname} />
-        <WhatsAppLink label="WhatsApp" />
+      <WhatsAppLink label="Enquire on WhatsApp" />
       </nav>
       <MobileNavigation key={pathname} pathname={pathname} />
     </>
