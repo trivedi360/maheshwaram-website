@@ -1,5 +1,5 @@
 .stayOpening {
-  border-block-end: 1px solid var(--rule);
+  border-block-end: 0;
   padding-block: clamp(3rem, 6.7vw, 6rem);
   background: var(--baby-pink);
 }

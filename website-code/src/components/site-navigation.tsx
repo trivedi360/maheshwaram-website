@@ -9,9 +9,18 @@ import {
   type FocusEvent,
   type KeyboardEvent,
 } from "react";
-import { sitePages } from "@/content/site";
+import { hotel, sitePages } from "@/content/site";
 import { LoadingLink } from "./loading-link";
-import { WhatsAppLink } from "./whatsapp-link";
+
+
+function HeaderContact({ compact = false }: { compact?: boolean }) {
+  return (
+    <a href={hotel.whatsappUrl} className="header-contact">
+      <span>{compact ? "WhatsApp" : "Enquire on WhatsApp"}</span>
+      <strong>+91 {hotel.whatsappNumber.slice(0, 5)} {hotel.whatsappNumber.slice(5)}</strong>
+    </a>
+  );
+}
 
 const headerPages = [
   sitePages.home,
@@ -99,7 +108,7 @@ function MobileNavigation({ pathname }: { pathname: string }) {
       onBlur={handleBlur}
       onKeyDown={handleKeyDown}
     >
-      <WhatsAppLink label="WhatsApp" className="header-enquiry" />
+      <HeaderContact compact />
       <button
         ref={toggleRef}
         className="menu-toggle"
@@ -133,7 +142,7 @@ export function SiteNavigation() {
     <>
       <nav className="desktop-navigation" aria-label="Main">
         <NavigationLinks pathname={pathname} />
-        <WhatsAppLink className="header-enquiry" />
+        <HeaderContact />
       </nav>
       <MobileNavigation key={pathname} pathname={pathname} />
     </>

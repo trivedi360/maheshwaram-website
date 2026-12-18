@@ -1,0 +1,162 @@
+.track {
+  --stage: max(26rem, calc(100svh - var(--site-header-height)));
+  height: calc(var(--stage) + 110svh);
+  flex: none;
+  background: #2a151c;
+}
+
+.panel {
+  position: sticky;
+  top: var(--site-header-height);
+  height: var(--stage);
+  isolation: isolate;
+  overflow: clip;
+  color: white;
+}
+
+.photo {
+  z-index: -2;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.045);
+  transition: opacity 0s .9s, transform 1.6s ease-out;
+}
+
+.photo[data-active="true"] {
+  z-index: -1;
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity .9s ease-in-out, transform 2s ease-out;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 52% 48%;
+  align-items: center;
+  height: 100%;
+  text-shadow: 0 2px 12px #13080c88;
+}
+
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(100deg, #180912ab, #1a0c1766 40%, #1b0c16ad 65%, #180b1355),
+    linear-gradient(transparent 70%, #17091880);
+}
+
+.content, .note {
+  position: relative;
+  z-index: 1;
+}
+
+.heading h2 {
+  color: white;
+  font-size: clamp(3.2rem, 5.5vw, 6rem);
+  line-height: .99;
+  font-weight: 600;
+}
+
+.heading em {
+  display: block;
+  color: #ffe0af;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .7rem 0;
+  margin-top: 1.2rem;
+  border-bottom: 1px solid #ffe0af;
+  font-weight: 600;
+}
+
+.link svg { width: 1.25rem; }
+
+.window {
+  --row: clamp(4rem, 13svh, 8rem);
+  height: calc(5 * var(--row));
+  overflow: clip;
+  mask-image: linear-gradient(transparent, black 21% 79%, transparent);
+}
+
+.list {
+  transform: translateY(calc((2 - var(--position, 0)) * var(--row)));
+}
+
+.list button {
+  display: flex;
+  align-items: center;
+  gap: clamp(.7rem, 1.6vw, 2rem);
+  height: var(--row);
+  width: 100%;
+  text-align: left;
+  font: 600 clamp(1.6rem, 2.8vw, 3.3rem)/1 var(--font-cormorant), Georgia, serif;
+  color: #fff;
+  opacity: .65;
+  cursor: pointer;
+  text-shadow: inherit;
+  transition: opacity .45s, transform .55s;
+  transform-origin: left;
+}
+
+.list button span {
+  font: 600 .78rem var(--font-dm-sans), sans-serif;
+  color: #ffdfa9;
+  letter-spacing: .1em;
+}
+
+.list button[aria-pressed="true"], .list button:hover, .list button:focus-visible {
+  opacity: 1;
+  transform: scale(1.09);
+}
+
+.list button:focus-visible, .link:focus-visible { outline: 2px solid white; outline-offset: -2px; }
+.note { position: absolute; bottom: 7%; right: 5%; font-size: .8rem; }
+
+@media (max-width: 46rem) {
+  .content { grid-template-columns: 1fr; align-content: center; gap: 1rem; }
+  .heading h2 { font-size: clamp(2.1rem, 9vw, 3.5rem); }
+  .heading em { display: inline; }
+  .link { margin-top: .3rem; padding-block: .45rem; }
+  .window { --row: clamp(3rem, 9svh, 5rem); }
+  .list button { font-size: clamp(1.55rem, 7vw, 2.35rem); }
+  .panel::after { background: linear-gradient(110deg, #140812cc, #1e0c165c); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo, .photo[data-active="true"], .list button { transition: none; }
+}
+
+.heading .link {
+  background: #fff4dd;
+  color: #4c142a;
+  font-weight: 800;
+  text-shadow: none;
+  padding: .85rem 1.5rem;
+  border-radius: 3rem;
+  box-shadow: 0 5px 20px #20061655;
+}
+.heading .link:hover { background: #ffdb9f; }
+.list button {
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  gap: .3rem;
+  padding-right: 9%;
+  font-size: clamp(1.5rem, 2.35vw, 2.7rem);
+  text-wrap: balance;
+}
+.list button span {
+  font: 500 clamp(.82rem, 1vw, 1rem)/1.3 var(--font-dm-sans), sans-serif;
+  letter-spacing: .01em;
+}
+.window { --row: clamp(6rem, 14svh, 9rem); height: min(72svh, calc(5 * var(--row))); }
+.list { position: relative; top: 50%; transform: translateY(calc((-.5 - var(--position, 0)) * var(--row))); }
+@media(max-width:46rem) {
+  .window { height: 50svh; --row: clamp(5.5rem, 12svh, 7rem); }
+  .list button { font-size: clamp(1.24rem, 5.6vw, 1.75rem); }
+  .heading .link { padding: .65rem 1.1rem; margin-top: .8rem; }
+}
