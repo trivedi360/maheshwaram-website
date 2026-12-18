@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DirectionsLink } from "@/components/directions-link";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { SiteIcon } from "@/components/site-icon";
 import { hotel, sitePages } from "@/content/site";
@@ -26,7 +27,7 @@ export default function ContactPage() {
             <p>{hotel.whatsappNumber}</p>
             <span className={styles.channelAction}>Send a message <SiteIcon name="external" /></span>
           </a>
-          <a className={styles.contactCard} href={`mailto:${hotel.email}`}>
+          <a className={styles.contactCard} href={hotel.emailUrl}>
             <span className={styles.contactIcon}><SiteIcon name="email" /></span>
             <h2>Email</h2>
             <p>{hotel.email}</p>
@@ -35,7 +36,10 @@ export default function ContactPage() {
         </ScrollReveal>
         <div className={styles.contactLocation}>
           <p><SiteIcon name="pin" /> {hotel.location}, India</p>
-          <Link className="text-link" href={sitePages.location.href}>Find the hotel <SiteIcon name="arrow" /></Link>
+          <div className={styles.contactLocationActions}>
+            <Link className="text-link" href={sitePages.location.href}>View the location <SiteIcon name="arrow" /></Link>
+            <DirectionsLink className="text-link" />
+          </div>
         </div>
       </div>
     </section>

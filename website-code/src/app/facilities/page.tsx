@@ -3,7 +3,7 @@ import { FacilityList } from "@/components/facility-list";
 import { PropertyPhoto } from "@/components/property-photo";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { WhatsAppLink } from "@/components/whatsapp-link";
-import { propertyPhotos } from "@/content/property-photos";
+import { canShowGalleryPhoto, propertyPhotos, receptionPhoto } from "@/content/property-photos";
 import { hotel, sitePages } from "@/content/site";
 import styles from "../inner-pages.module.css";
 
@@ -23,10 +23,18 @@ export default function FacilitiesPage() {
               <FacilityList />
             </ScrollReveal>
           </div>
-          <figure className={styles.kitchenFrame}>
-            <PropertyPhoto photo={propertyPhotos.kitchen} className={styles.kitchenPhoto} sizes="(min-width: 85rem) 31rem, (min-width: 48rem) 40vw, 92vw" priority />
-            <figcaption>Kitchen at the property</figcaption>
-          </figure>
+          <div className={styles.facilityPhotos}>
+            <figure className={styles.kitchenFrame}>
+              <PropertyPhoto photo={propertyPhotos.kitchen} className={styles.kitchenPhoto} sizes="(min-width: 85rem) 31rem, (min-width: 48rem) 40vw, 92vw" priority />
+              <figcaption>Kitchen at the property</figcaption>
+            </figure>
+            {canShowGalleryPhoto(receptionPhoto) && (
+              <figure className={styles.receptionFrame}>
+                <PropertyPhoto photo={receptionPhoto} className={styles.receptionPhoto} sizes="(min-width: 85rem) 31rem, (min-width: 48rem) 40vw, 92vw" />
+                <figcaption>{receptionPhoto.caption}</figcaption>
+              </figure>
+            )}
+          </div>
         </div>
       </section>
       <section className={styles.meeting} aria-labelledby="meeting-title">

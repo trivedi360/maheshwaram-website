@@ -1,9 +1,11 @@
 const whatsappNumber = "7779957588";
+const email = "maheshwaram2026@gmail.com";
 
 export const hotel = {
   name: "Hotel Maheshwaram Palace",
   location: "Sitamarhi, Bihar",
-  email: "maheshwaram2026@gmail.com",
+  email,
+  emailUrl: `mailto:${email}`,
   whatsappNumber,
   whatsappUrl: `https://wa.me/91${whatsappNumber}`,
   directionsUrl: "https://maps.app.goo.gl/LKcBwA5hMfRDqbTT9",
@@ -36,15 +38,13 @@ export const stayTimes = {
 } as const;
 
 export const sitePages = {
-  home: { label: "Home", href: "/", published: true },
-  stay: { label: "Stay", href: "/stay", published: true },
-  facilities: { label: "Facilities", href: "/facilities", published: true },
-  gallery: { label: "Gallery", href: "/gallery", published: false },
-  guestReviews: { label: "Guest Reviews", href: "/guest-reviews", published: false },
-  location: { label: "Location", href: "/location", published: true },
-  contact: { label: "Contact", href: "/contact", published: true },
+  home: { label: "Home", href: "/" },
+  stay: { label: "Stay", href: "/stay" },
+  facilities: { label: "Facilities", href: "/facilities" },
+  gallery: { label: "Gallery", href: "/gallery" },
+  guestReviews: { label: "Guest Reviews", href: "/guest-reviews" },
+  location: { label: "Location", href: "/location" },
+  contact: { label: "Contact", href: "/contact" },
 } as const;
 
-export const publishedPages = Object.values(sitePages).filter(
-  (page) => page.published,
-);
+export const navigationPages = Object.values(sitePages);

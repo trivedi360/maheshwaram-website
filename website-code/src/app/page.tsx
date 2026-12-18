@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { DirectionsLink } from "@/components/directions-link";
 import { FacilityList } from "@/components/facility-list";
+import { LoadingLink } from "@/components/loading-link";
 import { PropertyPhoto } from "@/components/property-photo";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { SiteIcon } from "@/components/site-icon";
 import { StayTimes } from "@/components/stay-times";
 import { WhatsAppLink } from "@/components/whatsapp-link";
-import { propertyPhotos } from "@/content/property-photos";
+import {
+  canShowGalleryPhoto,
+  entrancePhoto,
+  getVisibleGalleryGroups,
+  homepagePhotos,
+  propertyPhotos,
+} from "@/content/property-photos";
 import { accommodation, hotel, sitePages } from "@/content/site";
 import styles from "./homepage.module.css";
 
@@ -14,87 +21,131 @@ export const metadata: Metadata = {
   description: `Explore rooms, fully furnished ${accommodation.flatLayout} flats and facilities at ${hotel.name} in ${hotel.location}. Enquire directly on WhatsApp.`,
 };
 
-const gallery = [
-  { photo: propertyPhotos.livingArea, caption: "Living area", sizes: "(min-width: 85rem) 45rem, (min-width: 48rem) 50vw, 90vw" },
-  { photo: propertyPhotos.bedroom, caption: "Bedroom", sizes: "(min-width: 85rem) 32rem, (min-width: 48rem) 40vw, 43vw" },
-  { photo: propertyPhotos.bedroomDetail, caption: "Bedroom details", sizes: "(min-width: 85rem) 32rem, (min-width: 48rem) 40vw, 43vw" },
-];
-
 export default function Home() {
+  const galleryPreview = getVisibleGalleryGroups()
+    .map(({ photos }) => photos.find(({ src }) => src !== entrancePhoto.src))
+    .filter((photo) => photo !== undefined)
+    .slice(0, 3);
+
   return (
     <>
       <section className={styles.hero} aria-labelledby="home-title">
         <div className={`site-container ${styles.heroInner}`}>
           <div className={styles.heroCopy}>
-            <p className="eyebrow">{hotel.name}</p>
-            <h1 className="page-title" id="home-title">Your stay in <em>Sitamarhi.</em></h1>
+            <p className={`eyebrow ${styles.heroBrand}`}>{hotel.name}</p>
+            <h1 className="page-title" id="home-title">Make yourself <em>at home.</em></h1>
             <p className={styles.heroLead}>
-              Choose a room or a fully furnished {accommodation.flatLayout} flat. Enquire directly with the hotel to plan your stay.
+              Guest rooms and fully furnished {accommodation.flatLayout} flats in {hotel.location}.
+              Enquire directly with the hotel to plan your stay.
             </p>
             <div className={styles.actions}>
-              <WhatsAppLink />
-              <Link className="text-link" href={sitePages.stay.href}>
+              <WhatsAppLink className={styles.primaryAction} />
+              <LoadingLink className="text-link" href={sitePages.stay.href}>
                 Explore accommodation <SiteIcon name="arrow" />
-              </Link>
+              </LoadingLink>
             </div>
           </div>
-          <div className={styles.heroVisual}>
+          <figure className={styles.heroVisual}>
             <PropertyPhoto
               photo={propertyPhotos.hero}
               className={styles.heroPhoto}
-              sizes="(min-width: 85rem) 44rem, (min-width: 48rem) 51vw, 90vw"
+              sizes="(min-width: 90rem) 44rem, (min-width: 48rem) 49vw, 86vw"
               priority
             />
-          </div>
+            <figcaption>Sitting area at the hotel</figcaption>
+          </figure>
         </div>
       </section>
 
-      <section className={styles.introduction} aria-labelledby="about-title">
-        <ScrollReveal className="site-container" effect="fade">
-          <h2 className="section-title" id="about-title">Welcome to <em>Maheshwaram Palace.</em></h2>
-          <span className={styles.ornament} aria-hidden="true" />
-          <p>
-            {hotel.name} offers rooms and fully furnished flats in {hotel.location}.
-            Parking, a lift, and a reception/help desk are available at the property.
-          </p>
-        </ScrollReveal>
+      <section className={`dark-panel ${styles.introduction}`} aria-labelledby="about-title">
+        <div className={`site-container ${styles.introductionInner}`}>
+          <div className={styles.introductionCopy}>
+            <h2 className="section-title" id="about-title">A welcome in <em>Sitamarhi.</em></h2>
+            <p>
+              At {hotel.name} in {hotel.location}, you can choose from {accommodation.rooms} guest rooms and{" "}
+              {accommodation.flats} fully furnished {accommodation.flatLayout} flats. Take a look around the hotel
+              and find a place to settle in during your visit.
+            </p>
+            <LoadingLink className="text-link" href={sitePages.gallery.href}>
+              Take a look around <SiteIcon name="arrow" />
+            </LoadingLink>
+          </div>
+          {canShowGalleryPhoto(homepagePhotos.reception) && (
+            <ScrollReveal className={styles.introductionFrame} effect="fade" slow>
+              <PropertyPhoto
+                photo={homepagePhotos.reception}
+                className={styles.introductionPhoto}
+                sizes="(min-width: 85rem) 37rem, (min-width: 48rem) 43vw, 88vw"
+              />
+            </ScrollReveal>
+          )}
+        </div>
       </section>
 
       <section className={styles.accommodation} aria-labelledby="accommodation-title">
         <div className="site-container">
           <div className={styles.sectionHeader}>
             <h2 className="section-title" id="accommodation-title">Rooms <em>&amp; flats.</em></h2>
-            <Link className="button-outline" href={sitePages.stay.href}>
+            <LoadingLink className="button-outline" href={sitePages.stay.href}>
               Explore accommodation <SiteIcon name="arrow" />
-            </Link>
+            </LoadingLink>
           </div>
           <div className={styles.stayGrid}>
-            <article className={styles.roomCard}>
-              <ScrollReveal stagger slow>
-                <PropertyPhoto
-                  photo={propertyPhotos.room}
-                  className={styles.roomPhoto}
-                  sizes="(min-width: 85rem) 42rem, (min-width: 48rem) 49vw, 90vw"
-                />
+            <article>
+              <LoadingLink
+                className={styles.stayLink}
+                href={sitePages.stay.href}
+                aria-labelledby="explore-rooms-label"
+                aria-describedby="home-rooms-description"
+              >
+                <ScrollReveal effect="fade" slow>
+                  <PropertyPhoto
+                    photo={propertyPhotos.room}
+                    className={styles.roomPhoto}
+                    sizes="(min-width: 85rem) 42rem, (min-width: 48rem) 49vw, 90vw"
+                  />
+                </ScrollReveal>
                 <div className={styles.stayDetails}>
                   <h3>Rooms</h3>
-                  <p>{accommodation.rooms} guest rooms</p>
+                  <p id="home-rooms-description">{accommodation.rooms} guest rooms</p>
+                  <span className={`text-link ${styles.stayAction}`} id="explore-rooms-label">
+                    Explore Rooms <SiteIcon name="arrow" />
+                  </span>
                 </div>
-              </ScrollReveal>
+              </LoadingLink>
             </article>
             <article className={styles.flatCard}>
-              <ScrollReveal stagger slow>
-                <PropertyPhoto
-                  photo={propertyPhotos.flat}
-                  className={styles.flatPhoto}
-                  sizes="(min-width: 85rem) 34rem, (min-width: 48rem) 39vw, 90vw"
-                />
+              <LoadingLink
+                className={styles.stayLink}
+                href={sitePages.stay.href}
+                aria-labelledby="explore-flats-label"
+                aria-describedby="home-flats-description"
+              >
+                <ScrollReveal className={styles.flatImages} effect="fade" slow>
+                  <PropertyPhoto
+                    photo={propertyPhotos.flat}
+                    className={styles.flatPhoto}
+                    sizes="(min-width: 85rem) 34rem, (min-width: 48rem) 39vw, 90vw"
+                  />
+                  {canShowGalleryPhoto(homepagePhotos.flatDetail) && (
+                    <PropertyPhoto
+                      photo={homepagePhotos.flatDetail}
+                      className={styles.flatDetailPhoto}
+                      sizes="(min-width: 85rem) 10rem, (min-width: 48rem) 12vw, 27vw"
+                    />
+                  )}
+                </ScrollReveal>
                 <div className={styles.stayDetails}>
                   <h3>Fully furnished flats</h3>
-                  <p>{accommodation.flats} flats · {accommodation.flatLayout} per flat</p>
-                  <p>Up to {accommodation.maxGuestsPerFlat} guests per flat</p>
+                  <div id="home-flats-description">
+                    <p>{accommodation.flats} flats · {accommodation.flatLayout} per flat</p>
+                    <p>Up to {accommodation.maxGuestsPerFlat} guests per flat</p>
+                  </div>
+                  <span className={`text-link ${styles.stayAction}`} id="explore-flats-label">
+                    Explore Flats <SiteIcon name="arrow" />
+                  </span>
                 </div>
-              </ScrollReveal>
+              </LoadingLink>
             </article>
           </div>
         </div>
@@ -103,20 +154,20 @@ export default function Home() {
       <section className={styles.facilities} aria-labelledby="facilities-title">
         <div className={`site-container ${styles.facilitiesInner}`}>
           <div className={styles.facilitiesCopy}>
-            <ScrollReveal className={styles.facilitiesReveal} effect="fade" stagger>
-              <h2 className="section-title" id="facilities-title">Facilities <em>&amp; amenities.</em></h2>
-              <FacilityList />
-            </ScrollReveal>
-            <Link className="text-link" href={sitePages.facilities.href}>
+            <h2 className="section-title" id="facilities-title">Facilities <em>&amp; amenities.</em></h2>
+            <FacilityList />
+            <LoadingLink className="text-link" href={sitePages.facilities.href}>
               View facilities <SiteIcon name="arrow" />
-            </Link>
+            </LoadingLink>
           </div>
           <figure>
-            <PropertyPhoto
-              photo={propertyPhotos.kitchen}
-              className={styles.kitchenPhoto}
-              sizes="(min-width: 85rem) 34rem, (min-width: 48rem) 40vw, 90vw"
-            />
+            <ScrollReveal effect="fade" slow>
+              <PropertyPhoto
+                photo={propertyPhotos.kitchen}
+                className={styles.kitchenPhoto}
+                sizes="(min-width: 85rem) 33rem, (min-width: 48rem) 39vw, 90vw"
+              />
+            </ScrollReveal>
             <figcaption>Kitchen at the property</figcaption>
           </figure>
         </div>
@@ -134,34 +185,66 @@ export default function Home() {
 
       <section className={styles.gallery} aria-labelledby="photo-preview-title">
         <div className="site-container">
-          <h2 className="section-title" id="photo-preview-title">A look <em>inside.</em></h2>
-          <div className={styles.galleryGrid}>
-            {gallery.map(({ photo, caption, sizes }) => (
-              <figure key={photo.src}>
-                <PropertyPhoto photo={photo} className={styles.galleryPhoto} sizes={sizes} />
-                <figcaption>{caption}</figcaption>
-              </figure>
-            ))}
+          <div className={styles.sectionHeader}>
+            <div>
+              <h2 className="section-title" id="photo-preview-title">Gallery</h2>
+              <p>Take a closer look at the hotel’s exterior, rooms and shared spaces.</p>
+            </div>
+            <LoadingLink className="button-outline" href={sitePages.gallery.href}>
+              Explore the gallery <SiteIcon name="arrow" />
+            </LoadingLink>
+          </div>
+          {galleryPreview.length > 0 && (
+            <ScrollReveal className={styles.galleryGrid} effect="fade" slow>
+              {galleryPreview.map((photo, index) => (
+                <figure key={photo.src}>
+                  <PropertyPhoto
+                    photo={photo}
+                    className={styles.galleryPhoto}
+                    sizes={index === 0 ? "(min-width: 85rem) 33rem, (min-width: 48rem) 41vw, 90vw" : "(min-width: 48rem) 25vw, 43vw"}
+                  />
+                  <figcaption>{photo.caption}</figcaption>
+                </figure>
+              ))}
+            </ScrollReveal>
+          )}
+        </div>
+      </section>
+
+      <section className={styles.reviewsPreview} aria-labelledby="home-reviews-title">
+        <div className={`site-container ${styles.reviewsPreviewInner}`}>
+          <h2 className="section-title" id="home-reviews-title">Guest <em>Reviews</em></h2>
+          <div>
+            <p>Guest reviews will appear as they become available.</p>
+            <LoadingLink className="text-link" href={sitePages.guestReviews.href}>
+              Explore guest reviews <SiteIcon name="arrow" />
+            </LoadingLink>
           </div>
         </div>
       </section>
 
       <section className={styles.location} aria-labelledby="location-title">
-        <ScrollReveal className={`site-container ${styles.locationInner}`} effect="fade" stagger>
-          <div className={styles.locationArt} aria-hidden="true">
-            <SiteIcon name="pin" />
-          </div>
+        <div className={`site-container ${styles.locationInner}`}>
+          {canShowGalleryPhoto(entrancePhoto) ? (
+            <PropertyPhoto
+              photo={entrancePhoto}
+              className={styles.locationPhoto}
+              sizes="(min-width: 85rem) 31rem, (min-width: 48rem) 40vw, 90vw"
+            />
+          ) : (
+            <div className={styles.locationArt} aria-hidden="true">
+              <SiteIcon name="pin" />
+            </div>
+          )}
           <div className={styles.locationCopy}>
             <h2 className="section-title" id="location-title">Find us in <em>Sitamarhi.</em></h2>
             <p>{hotel.location}, India</p>
             <div className={styles.actions}>
-              <Link className="button-outline" href={sitePages.location.href}>Explore location</Link>
-              <a className="text-link" href={hotel.directionsUrl}>
-                Get directions on Google Maps <SiteIcon name="external" />
-              </a>
+              <LoadingLink className="button-outline" href={sitePages.location.href}>Explore location</LoadingLink>
+              <DirectionsLink className="text-link" />
             </div>
           </div>
-        </ScrollReveal>
+        </div>
       </section>
 
       <section className={`dark-panel ${styles.enquiry}`} aria-labelledby="enquiry-title">
@@ -171,8 +254,8 @@ export default function Home() {
             <p>Contact the hotel about rooms, furnished flats or the meeting space.</p>
           </div>
           <div className={styles.actions}>
-            <WhatsAppLink />
-            <Link className="button-outline" href={sitePages.contact.href}>Contact the hotel</Link>
+            <WhatsAppLink className={styles.primaryAction} />
+            <LoadingLink className="button-outline" href={sitePages.contact.href}>Contact the hotel</LoadingLink>
           </div>
         </div>
       </section>

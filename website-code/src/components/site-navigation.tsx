@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   useEffect,
@@ -10,8 +9,17 @@ import {
   type FocusEvent,
   type KeyboardEvent,
 } from "react";
-import { publishedPages } from "@/content/site";
+import { sitePages } from "@/content/site";
+import { LoadingLink } from "./loading-link";
 import { WhatsAppLink } from "./whatsapp-link";
+
+const headerPages = [
+  sitePages.home,
+  sitePages.stay,
+  sitePages.facilities,
+  sitePages.gallery,
+  sitePages.location,
+];
 
 function NavigationLinks({
   pathname,
@@ -22,19 +30,19 @@ function NavigationLinks({
 }) {
   return (
     <ul className="navigation-links">
-      {publishedPages.map(({ href, label }) => {
+      {headerPages.map(({ href, label }) => {
         const isCurrentPage = pathname === href;
 
         return (
           <li key={href}>
-            <Link
+            <LoadingLink
               className="navigation-link"
               href={href}
               aria-current={isCurrentPage ? "page" : undefined}
               onClick={onNavigate ? () => onNavigate(isCurrentPage) : undefined}
             >
               {label}
-            </Link>
+            </LoadingLink>
           </li>
         );
       })}
@@ -87,14 +95,16 @@ function MobileNavigation({ pathname }: { pathname: string }) {
   return (
     <div
       ref={disclosureRef}
-      className="lg:hidden"
+      className="mobile-header-controls"
       onBlur={handleBlur}
       onKeyDown={handleKeyDown}
     >
+      <WhatsAppLink label="WhatsApp" className="header-enquiry" />
       <button
         ref={toggleRef}
         className="menu-toggle"
         type="button"
+        aria-label={open ? "Close menu" : "Open menu"}
         aria-expanded={open}
         aria-controls={menuId}
         onClick={(event) => {
@@ -105,12 +115,11 @@ function MobileNavigation({ pathname }: { pathname: string }) {
         }}
       >
         <span className="menu-icon" aria-hidden="true" />
-        {open ? "Close menu" : "Menu"}
+        Menu
       </button>
       <nav id={menuId} className="mobile-navigation" aria-label="Main" hidden={!open}>
         <div className="site-container mobile-navigation-inner">
           <NavigationLinks pathname={pathname} onNavigate={closeMenu} />
-          <WhatsAppLink />
         </div>
       </nav>
     </div>
@@ -124,7 +133,7 @@ export function SiteNavigation() {
     <>
       <nav className="desktop-navigation" aria-label="Main">
         <NavigationLinks pathname={pathname} />
-      <WhatsAppLink label="Enquire on WhatsApp" />
+        <WhatsAppLink className="header-enquiry" />
       </nav>
       <MobileNavigation key={pathname} pathname={pathname} />
     </>

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { BrandedLoader } from "@/components/branded-loader";
+import { InitialLoadIndicator } from "@/components/initial-load-indicator";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { hotel } from "@/content/site";
@@ -40,6 +42,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
+        <InitialLoadIndicator>
+          <BrandedLoader placement="initial" />
+        </InitialLoadIndicator>
       </body>
     </html>
   );

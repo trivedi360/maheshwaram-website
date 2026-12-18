@@ -1,13 +1,14 @@
 import Image from "next/image";
-import Link from "next/link";
 import { hotel, sitePages } from "@/content/site";
+import { LoadingLink } from "./loading-link";
 import { SiteNavigation } from "./site-navigation";
+import { StickyHeader } from "./sticky-header";
 
 export function SiteHeader() {
   return (
-    <header className="site-header">
+    <StickyHeader>
       <div className="site-container header-inner">
-        <Link className="site-logo" href={sitePages.home.href}>
+        <LoadingLink className="site-logo" href={sitePages.home.href}>
           <Image
             src="/assets/logo/mp-hotel-horizontal.png"
             alt={hotel.name}
@@ -16,9 +17,10 @@ export function SiteHeader() {
             loading="eager"
             unoptimized
           />
-        </Link>
+          <span aria-hidden="true">Maheshwaram Palace</span>
+        </LoadingLink>
         <SiteNavigation />
       </div>
-    </header>
+    </StickyHeader>
   );
 }
