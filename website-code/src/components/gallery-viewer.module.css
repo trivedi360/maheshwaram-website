@@ -1,0 +1,36 @@
+.viewer {
+  position: fixed;
+  inset: 0;
+  inline-size: min(92vw, 58rem);
+  max-block-size: 92dvh;
+  margin: auto;
+  overflow: auto;
+  border: 1px solid var(--soft-champagne);
+  padding: clamp(0.75rem, 3vw, 1.5rem);
+  background: var(--warm-ivory);
+  color: var(--charcoal-plum);
+}
+
+.viewer::backdrop {
+  background: rgb(48 36 42 / 78%);
+}
+
+.viewerHeader,
+.viewerControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.image {
+  position: relative;
+  block-size: min(60dvh, 39rem);
+  margin-block: 0.85rem;
+  background: var(--charcoal-plum);
+}
+
+.image img {
+  object-fit: contain;
+}
