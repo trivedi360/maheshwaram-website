@@ -1,3 +1,4 @@
+import { HotelMap } from "@/components/hotel-map";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DirectionsLink } from "@/components/directions-link";
@@ -38,12 +39,7 @@ export default function LocationPage() {
           <ScrollReveal className={styles.mapFrameOutline} effect="fade">
             <span aria-hidden="true" />
           </ScrollReveal>
-          <iframe
-            title={`Google Maps location of ${hotel.name}`}
-            src={hotel.mapEmbedUrl}
-            loading="lazy"
-            referrerPolicy="no-referrer"
-          />
+          <HotelMap />
         </div>
       </div>
     </section>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { DirectionsLink } from "@/components/directions-link";
+import { ContactLinks } from "@/components/contact-links";
+import { HotelMap } from "@/components/hotel-map";
 import { FacilitiesTour } from "./facilities-tour";
 import { LoadingLink } from "@/components/loading-link";
 import { PropertyPhoto } from "@/components/property-photo";
@@ -8,8 +9,6 @@ import { SiteIcon } from "@/components/site-icon";
 import { Arrival } from "./arrival";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 import {
-  canShowGalleryPhoto,
-  entrancePhoto,
   homepagePhotos,
   propertyPhotos,
 } from "@/content/property-photos";
@@ -57,7 +56,7 @@ export default function Home() {
         <div className="site-container">
           <div className={styles.sectionHeader}>
             <h2 className="section-title" id="accommodation-title">Rooms <em>&amp; flats.</em></h2>
-            <LoadingLink className="button-outline" href={sitePages.stay.href}>
+            <LoadingLink className={`button-primary ${styles.exploreStay}`} href={sitePages.stay.href}>
               Explore accommodation <SiteIcon name="arrow" />
             </LoadingLink>
           </div>
@@ -87,37 +86,15 @@ export default function Home() {
 
       <section className={styles.location} aria-labelledby="location-title">
         <div className={`site-container ${styles.locationInner}`}>
-          {canShowGalleryPhoto(entrancePhoto) ? (
-            <PropertyPhoto
-              photo={entrancePhoto}
-              className={styles.locationPhoto}
-              sizes="(min-width: 85rem) 31rem, (min-width: 48rem) 40vw, 90vw"
-            />
-          ) : (
-            <div className={styles.locationArt} aria-hidden="true">
-              <SiteIcon name="pin" />
-            </div>
-          )}
-          <div className={styles.locationCopy}>
-            <h2 className="section-title" id="location-title">Find us in <em>Sitamarhi.</em></h2>
-            <p>{hotel.location}, India</p>
-            <div className={styles.actions}>
-              <LoadingLink className="button-outline" href={sitePages.location.href}>Explore location</LoadingLink>
-              <DirectionsLink className="text-link" />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className={`dark-panel ${styles.enquiry}`} aria-labelledby="enquiry-title">
-        <div className={`site-container ${styles.enquiryInner}`}>
           <div>
-            <h2 className="section-title" id="enquiry-title">Enquire about <em>your stay.</em></h2>
-            <p>Contact the hotel about rooms, furnished flats or the meeting space.</p>
+            <h2 className="section-title" id="location-title">Find us in <em>Sitamarhi.</em></h2>
+            <ContactLinks />
           </div>
-          <div className={styles.actions}>
-            <WhatsAppLink className={styles.primaryAction} />
-            <LoadingLink className="button-outline" href={sitePages.contact.href}>Contact the hotel</LoadingLink>
+          <div className={styles.map}>
+            <HotelMap preview />
+            <a href={hotel.directionsUrl} aria-label={`Open ${hotel.name} in Google Maps`}>
+              <span><SiteIcon name="pin" />{hotel.location}, India <SiteIcon name="external" /></span>
+            </a>
           </div>
         </div>
       </section>

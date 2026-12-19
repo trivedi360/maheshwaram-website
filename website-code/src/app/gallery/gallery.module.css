@@ -1,7 +1,7 @@
 .opening {
   padding-block: var(--section-space);
   border-block-end: 1px solid var(--rule);
-  background: linear-gradient(90deg, var(--warm-ivory) 65%, var(--baby-pink) 65%);
+  background: var(--sage-wash);
 }
 
 .intro {
@@ -55,7 +55,10 @@
 .photo {
   --photo-position: 50% 50%;
   aspect-ratio: 4 / 3;
+  border-radius: 4rem .5rem;
 }
+
+.grid figure:nth-child(even) .photo { border-radius: .5rem 4rem; }
 
 .photoAction {
   display: flex;

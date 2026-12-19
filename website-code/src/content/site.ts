@@ -1,4 +1,6 @@
 const whatsappNumber = "7779957588";
+const phoneNumber = whatsappNumber;
+const instagram = "hotelmaheshwaram_stm2026";
 const email = "maheshwaram2026@gmail.com";
 
 export const hotel = {
@@ -6,6 +8,10 @@ export const hotel = {
   location: "Sitamarhi, Bihar",
   email,
   emailUrl: `mailto:${email}`,
+  phoneNumber,
+  phoneUrl: `tel:+91${phoneNumber}`,
+  instagramHandle: `@${instagram}`,
+  instagramUrl: `https://www.instagram.com/${instagram}/`,
   whatsappNumber,
   whatsappUrl: `https://wa.me/91${whatsappNumber}`,
   directionsUrl: "https://maps.app.goo.gl/LKcBwA5hMfRDqbTT9",
@@ -43,6 +49,7 @@ export const sitePages = {
   facilities: { label: "Facilities", href: "/facilities" },
   gallery: { label: "Gallery", href: "/gallery" },
   guestReviews: { label: "Guest Reviews", href: "/guest-reviews" },
+  attractions: { label: "Attractions", href: "/attractions" },
   location: { label: "Location", href: "/location" },
   contact: { label: "Contact", href: "/contact" },
 } as const;

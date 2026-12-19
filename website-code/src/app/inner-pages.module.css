@@ -1,7 +1,7 @@
 .stayOpening {
   border-block-end: 0;
   padding-block: clamp(3rem, 6.7vw, 6rem);
-  background: var(--baby-pink);
+  background: var(--rose-wash);
 }
 
 .stayIntro {
@@ -64,6 +64,13 @@
   padding-block: clamp(2.5rem, 5.5vw, 5rem);
 }
 
+.arrival {
+  --section-ink: var(--jade);
+  --focus-color: var(--deep-burgundy);
+  background: var(--sage-wash);
+  color: var(--charcoal-plum);
+}
+
 .facilitiesOpening {
   padding-block: var(--section-space);
   background: var(--white);
@@ -120,7 +127,7 @@
 
 .meeting {
   border-block-start: 1px solid var(--rule);
-  background: var(--baby-pink);
+  background: var(--rose-wash);
 }
 
 .meetingInner p {
@@ -138,7 +145,7 @@
 }
 
 .locationOpening {
-  background: linear-gradient(180deg, var(--warm-ivory) 58%, var(--baby-pink) 58%);
+  background: var(--sage-wash);
 }
 
 .locationIntro > :global(.eyebrow),
@@ -196,7 +203,7 @@
 }
 
 .contactOpening {
-  background: linear-gradient(180deg, var(--baby-pink) 0 48%, var(--warm-ivory) 48%);
+  background: var(--rose-wash);
 }
 
 .contactIntro {
@@ -214,62 +221,12 @@
   margin: clamp(1.8rem, 5vw, 4rem) auto 0;
 }
 
-.contactCard {
-  display: grid;
-  justify-items: start;
-  border: 1px solid var(--rule);
-  border-radius: 3rem 0.125rem 0.125rem;
-  padding: clamp(1.3rem, 4vw, 3rem);
+.contactChannels :global(.contact-links) {
+  margin: 0;
   background: var(--white);
-  color: var(--deep-burgundy);
-  overflow-wrap: anywhere;
-}
-
-.whatsappCard {
-  border-color: var(--deep-burgundy);
-  background: var(--deep-burgundy);
-  color: var(--warm-ivory);
-}
-
-.contactIcon {
-  display: grid;
-  place-items: center;
-  inline-size: 2.8rem;
-  aspect-ratio: 1;
-  border: 1px solid var(--soft-champagne);
-  border-radius: 50%;
-}
-
-.contactCard h2 {
-  margin-block-start: 0.9rem;
-  font-size: clamp(2.35rem, 4.7vw, 4rem);
-  font-weight: 650;
-  line-height: 1;
-}
-
-.contactCard p {
-  margin-block: 0.46rem 1.05rem;
-}
-
-.channelAction {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  border-block-start: 1px solid var(--soft-champagne);
-  padding-block-start: 0.65rem;
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-
-.channelAction svg {
-  flex: none;
-  inline-size: 1.05rem;
-  block-size: 1.05rem;
-}
-
-.contactCard:hover .channelAction {
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
+  border: 1px solid var(--rule);
+  padding: clamp(.85rem, 3vw, 2rem);
+  border-radius: 2.5rem .25rem;
 }
 
 .contactLocation {
@@ -300,8 +257,9 @@
   }
 }
 
-@media (min-width: 40rem) {
-  .contactChannels {
+@media (min-width: 52rem) {
+  .contactChannels :global(.contact-links) {
+    gap: 0 2rem;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -341,10 +299,6 @@
 
   .meetingInner {
     grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .locationOpening {
-    background: linear-gradient(90deg, var(--warm-ivory) 60%, var(--baby-pink) 60%);
   }
 
   .locationLayout {

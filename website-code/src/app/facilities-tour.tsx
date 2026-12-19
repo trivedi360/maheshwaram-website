@@ -8,14 +8,14 @@ import { homepagePhotos, propertyPhotos } from "@/content/property-photos";
 import { sitePages } from "@/content/site";
 import styles from "./facilities-tour.module.css";
 
-// Illustrative photos from Pexels, IDs 2474661 and 265947 and 244206, under the Pexels license.
+// Pexels photos 2474661 and 688660, plus the hotel's generated banquet illustration.
 const facilities = [
   { name: "Restaurant", line: "Enjoy a meal together.", src: "/assets/images/illustrations/dish.jpg", example: true },
   { name: "Separate Kitchen", line: "Cook your own favourite dishes.", src: propertyPhotos.kitchen.src },
   { name: "Meeting Space", line: "Bring your team together.", src: "/assets/images/diningHall/DiningHall_05.webp" },
-  { name: "Banquet Hall", line: "Celebrate with friends and family.", src: "/assets/images/illustrations/hall.jpg", example: true },
+  { name: "Banquet Hall", line: "Celebrate with friends and family.", src: "/assets/images/banquet/banquet.webp", example: true },
   { name: "Reception", line: "Get help throughout your stay.", src: homepagePhotos.reception.src },
-  { name: "Sightseeing & Local Tour Assistance", line: "Ask us to help plan your day out.", src: "/assets/images/illustrations/car.jpg", example: true },
+  { name: "Sightseeing", line: "Discover places to visit during your stay.", src: "/assets/images/illustrations/snow.jpg", example: true },
 ];
 
 export function FacilitiesTour() {
@@ -87,7 +87,7 @@ export function FacilitiesTour() {
             </div>
           </div>
         </div>
-        {facilities[active].example && <small className={styles.note}>Illustrative photo</small>}
+        {facilities[active].example && <small className={styles.note}>Illustrative image</small>}
       </div>
     </section>
   );

@@ -1,3 +1,4 @@
+import { ContactLinks } from "@/components/contact-links";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DirectionsLink } from "@/components/directions-link";
@@ -8,7 +9,7 @@ import styles from "../inner-pages.module.css";
 
 export const metadata: Metadata = {
   title: sitePages.contact.label,
-  description: `Contact ${hotel.name} in ${hotel.location} by WhatsApp or email for accommodation and property enquiries.`,
+  description: `Contact ${hotel.name} in ${hotel.location} by phone, WhatsApp, Instagram or email for accommodation and property enquiries.`,
 };
 
 export default function ContactPage() {
@@ -20,19 +21,8 @@ export default function ContactPage() {
           <h1 id="contact-title" className="page-title">Get in <em>touch.</em></h1>
           <p>Contact the hotel about rooms, furnished flats or the meeting space.</p>
         </div>
-        <ScrollReveal className={styles.contactChannels} effect="fade" stagger>
-          <a className={`${styles.contactCard} ${styles.whatsappCard}`} href={hotel.whatsappUrl}>
-            <span className={styles.contactIcon}><SiteIcon name="chat" /></span>
-            <h2>WhatsApp</h2>
-            <p>{hotel.whatsappNumber}</p>
-            <span className={styles.channelAction}>Send a message <SiteIcon name="external" /></span>
-          </a>
-          <a className={styles.contactCard} href={hotel.emailUrl}>
-            <span className={styles.contactIcon}><SiteIcon name="email" /></span>
-            <h2>Email</h2>
-            <p>{hotel.email}</p>
-            <span className={styles.channelAction}>Write to the hotel <SiteIcon name="arrow" /></span>
-          </a>
+        <ScrollReveal className={styles.contactChannels} effect="fade">
+          <ContactLinks />
         </ScrollReveal>
         <div className={styles.contactLocation}>
           <p><SiteIcon name="pin" /> {hotel.location}, India</p>

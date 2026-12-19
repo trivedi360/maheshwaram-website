@@ -48,7 +48,7 @@ export default function StayPage() {
           </ScrollReveal>
         </article>
       </section>
-      <section className={`dark-panel ${styles.arrival}`} aria-labelledby="arrival-title">
+      <section className={styles.arrival} aria-labelledby="arrival-title">
         <div className={`site-container ${styles.arrivalInner}`}>
           <h2 id="arrival-title" className="section-title">Plan your arrival</h2>
           <StayTimes />

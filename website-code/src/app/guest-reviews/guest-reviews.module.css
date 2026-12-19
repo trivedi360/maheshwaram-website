@@ -3,6 +3,7 @@
 }
 
 .opening {
+  background: var(--wine-print);
   border-block-end: 1px solid var(--soft-champagne);
   padding-block: var(--section-space);
 }

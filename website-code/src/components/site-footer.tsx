@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { hotel, navigationPages, sitePages } from "@/content/site";
 import { LoadingLink } from "./loading-link";
 
@@ -7,7 +8,8 @@ export function SiteFooter() {
       <div className="site-container footer-inner">
         <div className="footer-identity">
           <LoadingLink className="site-wordmark" href={sitePages.home.href}>
-            {hotel.name}
+            <Image src="/assets/logo/09_gold_crest_monogram.svg" alt={hotel.name} width={112} height={75} unoptimized />
+            <span aria-hidden="true">{hotel.name}</span>
           </LoadingLink>
           <a className="footer-location" href={hotel.directionsUrl}>{hotel.location}, India</a>
         </div>
