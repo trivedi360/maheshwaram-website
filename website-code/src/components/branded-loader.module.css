@@ -1,0 +1,110 @@
+.initial,
+.navigation,
+.route {
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+}
+
+.initial,
+.navigation {
+  position: fixed;
+  z-index: 21;
+  inset: auto var(--page-gutter) max(1rem, env(safe-area-inset-bottom));
+}
+
+:global(body):has(:focus-visible) :is(.initial, .navigation) {
+  opacity: 0;
+}
+
+:global(body):has([data-loading="route"]) .navigation,
+:global(body):has([data-loading="navigation"], [data-loading="route"]) .initial {
+  display: none;
+}
+
+.navigation,
+.route {
+  visibility: hidden;
+  animation: loader-visible var(--motion-duration-nav) step-end forwards;
+}
+
+.route {
+  flex: 1;
+  min-block-size: min(24rem, 48dvh);
+  align-items: center;
+  padding: 1.25rem;
+}
+
+.card {
+  display: grid;
+  justify-items: center;
+  gap: 0.45rem;
+  max-inline-size: 100%;
+  border: 1px solid var(--soft-champagne);
+  padding: 0.7rem 1.1rem;
+  background: var(--warm-ivory);
+  box-shadow: 0 0.4rem 1.25rem #30242a1a;
+  color: var(--deep-burgundy);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.gate {
+  position: relative;
+  display: grid;
+  min-block-size: 3.25rem;
+  inline-size: 6.75rem;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--soft-champagne);
+  border-radius: 52% 52% 0 0 / 82% 82% 0 0;
+  padding: 0.55rem 0.5rem 0.25rem;
+}
+
+.gate img {
+  inline-size: 100%;
+  block-size: auto;
+}
+
+@keyframes loader-visible {
+  to {
+    visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gate::before,
+  .gate::after {
+    position: absolute;
+    inset: 0 50% 0 0;
+    background: var(--baby-pink);
+    border-inline-end: 1px solid var(--soft-champagne);
+    transform-origin: left;
+    animation: gate-open var(--motion-duration-image-reveal) var(--motion-ease-enter) both;
+    content: "";
+  }
+
+  .gate::after {
+    inset-inline: 50% 0;
+    border-inline-start: 1px solid var(--soft-champagne);
+    border-inline-end: 0;
+    transform-origin: right;
+  }
+
+  :is(.navigation, .route) .gate::before,
+  :is(.navigation, .route) .gate::after {
+    animation-delay: var(--motion-duration-nav);
+  }
+
+  @keyframes gate-open {
+    from {
+      transform: scaleX(0.78);
+    }
+
+    to {
+      transform: scaleX(0);
+    }
+  }
+}

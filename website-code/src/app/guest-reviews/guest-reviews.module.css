@@ -1,0 +1,70 @@
+.reviews {
+  flex: 1;
+}
+
+.opening {
+  background: var(--wine-print);
+  border-block-end: 1px solid var(--soft-champagne);
+  padding-block: var(--section-space);
+}
+
+.opening h1 {
+  margin-block: 0.75rem 1.25rem;
+}
+
+.opening p:last-child {
+  max-inline-size: 43ch;
+  color: var(--baby-pink);
+}
+
+.content {
+  padding-block: var(--section-space);
+}
+
+.empty {
+  display: grid;
+  align-items: center;
+  gap: 1rem clamp(2rem, 6vw, 5rem);
+  border-block: 1px solid var(--rule);
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+}
+
+.empty p {
+  max-inline-size: 37ch;
+}
+
+.reviewList {
+  display: grid;
+  gap: 1.5rem 3rem;
+}
+
+.reviewList figure {
+  border-block-start: 1px solid var(--soft-champagne);
+  padding-block: 1.5rem;
+}
+
+.reviewList blockquote {
+  color: var(--deep-burgundy);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(1.6rem, 3vw, 2.35rem);
+  line-height: 1.25;
+}
+
+.reviewList figcaption {
+  margin-block-start: 0.8rem;
+  font-size: 0.875rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.2rem;
+  margin-block-start: 1.5rem;
+}
+
+@media (min-width: 48rem) {
+  .empty,
+  .reviewList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
