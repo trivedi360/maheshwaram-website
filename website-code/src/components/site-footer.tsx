@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { hotel, navigationPages, sitePages } from "@/content/site";
+import { SiteIcon } from "./site-icon";
 import { LoadingLink } from "./loading-link";
 
 export function SiteFooter() {
@@ -11,7 +12,7 @@ export function SiteFooter() {
             <Image src="/assets/logo/09_gold_crest_monogram.svg" alt={hotel.name} width={112} height={75} unoptimized />
             <span aria-hidden="true">{hotel.name}</span>
           </LoadingLink>
-          <a className="footer-location" href={hotel.directionsUrl}>{hotel.location}, India</a>
+          <a className="footer-location" href={hotel.directionsUrl}><SiteIcon name="pin" />{hotel.location}, India</a>
         </div>
 
         <nav aria-labelledby="footer-navigation-title">
@@ -28,10 +29,15 @@ export function SiteFooter() {
         <div>
           <h2 className="footer-label">Enquiries</h2>
           <address className="footer-contacts">
-            <a href={hotel.whatsappUrl}>WhatsApp {hotel.whatsappNumber}</a>
-            <a href={hotel.emailUrl}>{hotel.email}</a>
+            <a href={hotel.whatsappUrl} className="footer-chat"><SiteIcon name="chat" />WhatsApp {hotel.whatsappNumber}</a>
+            <a href={hotel.emailUrl}><SiteIcon name="email" />{hotel.email}</a>
+            <a href={hotel.instagramUrl}><SiteIcon name="instagram" />Instagram</a>
           </address>
         </div>
+      </div>
+      <div className="site-container footer-base">
+        <small>© {hotel.name}</small>
+        <a href="#main-content">Back to top <SiteIcon name="arrow" /></a>
       </div>
     </footer>
   );

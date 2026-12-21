@@ -5,6 +5,7 @@ import { PropertyPhoto } from "@/components/property-photo";
 import { SiteIcon } from "@/components/site-icon";
 import { getVisibleGalleryGroups } from "@/content/property-photos";
 import { hotel, sitePages } from "@/content/site";
+import { GalleryEffects } from "./gallery-effects";
 import styles from "./gallery.module.css";
 
 export const metadata: Metadata = {
@@ -17,7 +18,7 @@ export default function GalleryPage() {
   const photos = groups.flatMap((group) => group.photos);
 
   return (
-    <section aria-labelledby="gallery-title">
+    <section className={styles.page} aria-labelledby="gallery-title">
       <div className={styles.opening}>
         <div className={`site-container ${styles.intro}`}>
           <div>
@@ -26,20 +27,17 @@ export default function GalleryPage() {
           </div>
           <div>
             <p>Explore the hotel’s entrance, rooms and interiors through property photographs.</p>
-            <Link className="text-link" href={sitePages.stay.href}>Explore the accommodation <SiteIcon name="arrow" /></Link>
+            <Link className="button-primary" href={sitePages.stay.href}>Explore stays <SiteIcon name="arrow" /></Link>
           </div>
         </div>
       </div>
 
-      <div className={`site-container ${styles.content}`}>
+      <div className={styles.content}>
         {photos.length > 0 ? (
-          <>
-            {photos.some((photo) => !photo.approvedForPublication) && (
-              <p className={styles.preview}>Development preview. Photo publication approval is pending.</p>
-            )}
+          <GalleryEffects>
             <nav aria-label="Photo categories" className={styles.categoryNav}>
               {groups.map(({ title }, index) => (
-                <a className="text-link" key={title} href={`#gallery-group-${index}`}>{title}</a>
+                <a key={title} href={`#gallery-group-${index}`}>{title}</a>
               ))}
             </nav>
             <GalleryViewer photos={photos}>
@@ -53,9 +51,8 @@ export default function GalleryPage() {
                           <PropertyPhoto
                             photo={photo}
                             className={styles.photo}
-                            sizes="(min-width: 85rem) 46rem, (min-width: 45rem) 56vw, 90vw"
+                            sizes="40vw"
                           />
-                          <span className={styles.photoAction}>{photo.caption} <SiteIcon name="external" /></span>
                         </a>
                       </figure>
                     ))}
@@ -63,7 +60,7 @@ export default function GalleryPage() {
                 </section>
               ))}
             </GalleryViewer>
-          </>
+          </GalleryEffects>
         ) : (
           <div className={`dark-panel ${styles.empty}`}>
             <h2 className="section-title">Property photographs</h2>

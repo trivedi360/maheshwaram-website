@@ -1,0 +1,28 @@
+.field {display:grid;gap:.45rem;font-size:.88rem;font-weight:700;letter-spacing:.04em;min-width:0}
+.field button,.popup button {cursor:pointer;color:var(--deep-burgundy);margin:0;min-height:0;font-weight:500;letter-spacing:normal}
+.field button {
+ display:flex;justify-content:space-between;align-items:center;gap:.45rem;
+ width:100%;height:3.2rem;padding:0 .9rem;background:#fffdfa;
+ border:1px solid #cbb1a7;border-radius:.6rem;font-size:1rem;
+}
+.field svg {flex:none}
+.field button:hover {border-color:var(--soft-champagne)}
+.field button:focus-visible,.popup button:focus-visible {outline:2px solid var(--deep-burgundy);outline-offset:2px}
+.popup {margin:auto;width:min(24rem,94vw);border-radius:1.2rem;background:#fffaf6;color:var(--deep-burgundy);box-shadow:0 20px 60px #35132a44}
+.popup::backdrop {background:#30132055;backdrop-filter:blur(3px)}
+.popup>div {padding:clamp(.75rem,3vw,1.35rem)}
+.popup header,.month,.option {display:flex;align-items:center;justify-content:space-between}
+.popup header {font:600 2rem var(--font-cormorant),serif;border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:.5rem}
+.popup button {padding:0;border-radius:50%;width:100%;height:44px;background:transparent;font-size:1rem}
+.popup header button,.month button {width:44px;font:1.6rem var(--font-dm-sans),sans-serif}
+.popup .option {padding:0 1rem;border-radius:.65rem;margin-top:.25rem}
+.days {display:grid;grid-template-columns:repeat(7,1fr);text-align:center;align-items:center}
+.days span {font-size:.8rem;font-weight:700;padding:.5rem 0}
+.days button {aspect-ratio:1;height:auto}
+.popup button:disabled {opacity:.33;cursor:default}
+.popup button:enabled:hover {background:#f4dedf;color:var(--deep-burgundy)}
+.popup button[aria-pressed=true] {background:var(--deep-burgundy);color:white}
+@media(max-width:46rem){
+ .field {font-size:.78rem}
+ .field button {padding-inline:.6rem;font-size:.88rem}
+}

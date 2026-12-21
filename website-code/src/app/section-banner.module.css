@@ -1,0 +1,21 @@
+.banner {
+  --section-ink: var(--deep-burgundy);
+  display: grid;
+  align-items: center;
+  min-height: calc(7.5rem + clamp(4.5rem, 8vw, 8rem));
+  padding-block: 1rem;
+  background: url("/assets/palace-print.svg") center/8rem, linear-gradient(110deg,#fff8eb,#f6e2e6);
+  color: var(--deep-burgundy);
+  border-bottom: 1px solid var(--rule);
+}
+.banner h1 {
+  margin-block: .45rem;
+  font-size: clamp(2.35rem, 5vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.045em;
+}
+.banner em { font-weight: 500; color: var(--accent-rose); }
+@media (max-width: 760px) {
+  .banner { min-height: 15rem; padding-block: .9rem; }
+}

@@ -1,0 +1,106 @@
+.doors, .enter { display: none; }
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .reveal {
+    background: var(--ivory-wash);
+    /* A sticky child needs a containing block taller than its travel. */
+  }
+  .reveal::after { content:""; display:block; height:145svh; }
+  .stage {
+    position: sticky;
+    top: var(--site-header-height);
+    isolation: isolate;
+    --swing: 0deg;
+    --rise: 0;
+    --hint: 1;
+  }
+  .inside > section {
+    display: grid;
+    align-items: center;
+    min-height: calc(100svh - var(--site-header-height));
+  }
+  .inside [data-reveal-copy] {
+    opacity: var(--rise);
+    transform: translateY(calc((1 - var(--rise)) * 1.25rem));
+    transition: opacity 160ms cubic-bezier(.2,.65,.35,1), transform 160ms cubic-bezier(.2,.65,.35,1);
+  }
+  .doors {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    overflow: clip;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .left, .right {
+    position: relative;
+    width: 50%;
+    overflow: hidden;
+    backface-visibility: hidden;
+    transform-origin: left center;
+    transition: transform 160ms cubic-bezier(.2,.65,.35,1);
+    transform: perspective(135vw) rotateY(var(--swing));
+  }
+  .right {
+    transform-origin: right center;
+    transform: perspective(135vw) rotateY(calc(-1 * var(--swing)));
+  }
+  /* Both panels show opposite halves of one continuous, stationary crop. */
+  .left::before, .right::before {
+    content:"";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 100%;
+    /* Both doors share a single full-width crop and lighting treatment. */
+    background:
+      linear-gradient(0deg, #220b18a6, transparent 36%),
+      radial-gradient(ellipse at 49% 36%, #ffdf9021, transparent 32%, #250c194f 91%),
+      url("/assets/images/reception/Reception_3.webp") 49% 34% / cover no-repeat;
+    filter: contrast(1.08) saturate(.92);
+  }
+  .right::before { left: -100%; }
+  .enter {
+    display: inline-flex;
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    top: calc(100svh - var(--site-header-height) - 6.5rem);
+    transform: translateX(-50%);
+    opacity: var(--hint);
+    align-items: center;
+    gap: 1.25rem;
+    padding: .55rem .6rem .55rem 1.65rem;
+    border: 1px solid #edcf96;
+    border-radius: 3rem;
+    background: linear-gradient(120deg, #762c46, var(--deep-burgundy) 65%);
+    box-shadow: 0 0 0 4px #faf3ef26, 0 8px 24px #210f1880;
+    color: var(--warm-ivory);
+    font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+    font-weight: 650;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform .3s ease, box-shadow .3s ease;
+  }
+  .enter span {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fff0ca, #e2ba7b);
+    color: var(--deep-burgundy);
+  }
+  .enter svg { animation: nudge 1.9s ease-in-out infinite; }
+  .enter[inert] svg { animation: none; }
+  .enter:hover, .enter:focus-visible {
+    transform: translate(-50%, -3px);
+    box-shadow: 0 0 0 5px #faf3ef40, 0 12px 30px #210f1899;
+  }
+  .enter:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+  @keyframes nudge {
+    0%, 60%, 100% { transform: translateY(-2px); }
+    30% { transform: translateY(3px); }
+  }
+}

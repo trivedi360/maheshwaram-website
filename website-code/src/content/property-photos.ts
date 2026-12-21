@@ -54,6 +54,7 @@ export const homepagePhotos: {
 };
 
 export const entrancePhoto: GalleryPhoto = {
+  approvedForPublication: true,
   src: "/assets/images/outdoorExterior/Outdoor_Exterior_2.webp",
   alt: "Hotel entrance with illuminated stone steps and potted plants",
   caption: "Hotel entrance",
@@ -65,99 +66,73 @@ export const receptionPhoto: GalleryPhoto = {
   caption: "Reception desk",
 };
 
-const galleryGroups: readonly { title: string; photos: readonly GalleryPhoto[] }[] = [
-  {
-    title: "Exterior",
-    photos: [
-      entrancePhoto,
-      {
-        src: "/assets/images/outdoorExterior/Outdoor_Exterior_5.webp",
-        alt: "Hotel façade with blue balcony trim, stone steps and potted plants",
-        caption: "Front of the hotel",
-      },
-    ],
-  },
-  {
-    title: "Guest rooms",
-    photos: [
-      {
-        src: "/assets/images/rooms/Room_Gray_07.webp",
-        alt: "Bed with white linens and folded towels against a grey panelled wall",
-        caption: "Guest room",
-      },
-      {
-        src: "/assets/images/rooms/Room_Orange_03.webp",
-        alt: "White bedding and rust-coloured pillows in front of a gold-trimmed wall",
-        caption: "Warm-toned room",
-      },
-      {
-        src: "/assets/images/rooms/Room__Green_01.webp",
-        alt: "Guest room with a green accent wall, matching sofa and white bedding",
-        caption: "Green room details",
-      },
-      {
-        src: "/assets/images/rooms/Room_Gray_06.webp",
-        alt: "Round side table and reading light beside the bed",
-        caption: "Bedside details",
-      },
-    ],
-  },
-  {
-    title: "Reception",
-    photos: [
-      receptionPhoto,
-      {
-        src: "/assets/images/reception/Reception_4.webp",
-        alt: "Reception seating with a brown sofa, small round tables and colourful wall art",
-        caption: "Reception seating",
-      },
-    ],
-  },
-  {
-    title: "Sitting areas",
-    photos: [
-      {
-        src: "/assets/images/diningHall/DiningHall_05.webp",
-        alt: "Sitting area with caramel-coloured sofas and a television set into a wooden wall",
-        caption: "Sitting area",
-      },
-      {
-        src: "/assets/images/diningHall/DiningHall_02 (1).webp",
-        alt: "Hallway opening onto a sofa seating area, with framed wall art",
-        caption: "Hallway and seating",
-      },
-    ],
-  },
-  {
-    title: "Kitchen",
-    photos: [
-      {
-        src: "/assets/images/kitchen/Kitchen_02.webp",
-        alt: "Corner kitchen counter with black upper cabinets and pale drawers",
-        caption: "Kitchen counter",
-      },
-      {
-        src: "/assets/images/kitchen/Kitchen_01.webp",
-        alt: "Wide tiled floor in front of an L-shaped kitchen counter",
-        caption: "Kitchen interior",
-      },
-    ],
-  },
-  {
-    title: "Bathrooms",
-    photos: [
-      {
-        src: "/assets/images/bathroom/Bathroom_White_02.webp",
-        alt: "Bathroom with white marble-patterned tiles, a basin and wall-mounted shower",
-        caption: "White-tiled bathroom",
-      },
-      {
-        src: "/assets/images/bathroom/Bathroom_Warm_01.webp",
-        alt: "Bathroom with warm beige tiles and a wall-mounted basin",
-        caption: "Warm-tiled bathroom",
-      },
-    ],
-  },
+function galleryGroup(title: string, entries: [string, string][]) {
+  return {
+    title,
+    photos: entries.map(([path, alt]): GalleryPhoto => ({
+      src: `/${path}`, alt, caption: title, approvedForPublication: true,
+    })),
+  };
+}
+
+const galleryGroups = [
+  galleryGroup("Exterior", [
+    ["assets/images/outdoorExterior/07_Building_Exterior.webp", "Hotel façade and balconies"],
+    ["assets/images/outdoorExterior/Outdoor_Exterior_1.webp", "Balcony railings above the shuttered entrance"],
+    ["assets/images/outdoorExterior/Outdoor_Exterior_2.webp", "Illuminated entrance with stone steps"],
+    ["assets/images/outdoorExterior/Outdoor_Exterior_3.webp", "Side entrance and balcony"],
+    ["assets/images/outdoorExterior/Outdoor_Exterior_4.webp", "Front elevation with balcony lights"],
+    ["assets/images/outdoorExterior/Outdoor_Exterior_5.webp", "Hotel façade with blue trim and plants"],
+    ["assets/images/outdoorExterior/Outdoor_Road.webp", "Road leading to the hotel"],
+  ]),
+  galleryGroup("Guest rooms", [
+    ["assets/images/rooms/Room_Gray_01.webp", "Bed against grey wall panels"],
+    ["assets/images/rooms/Room_Gray_01_1.webp", "Guest room with dark panelling and white bedding"],
+    ["assets/images/rooms/Room_Gray_02.webp", "Grey headboard with gold trim"],
+    ["assets/images/rooms/Room_Gray_02_1.webp", "Bed beside a wooden wardrobe"],
+    ["assets/images/rooms/Room_Gray_03.webp", "Bed facing the dressing mirror"],
+    ["assets/images/rooms/Room_Gray_04.webp", "Guest room with a wooden desk"],
+    ["assets/images/rooms/Room_Gray_05.webp", "Green armchair beside the mirror"],
+    ["assets/images/rooms/Room_Gray_06.webp", "Flowers and light on the bedside table"],
+    ["assets/images/rooms/Room_Gray_07.webp", "White linens against a grey wall"],
+    ["assets/images/rooms/Room_Gray_08.webp", "Grey bedroom with a green sofa"],
+    ["assets/images/rooms/Room_Orange_01.webp", "Bed against orange wall panels"],
+    ["assets/images/rooms/Room_Orange_02.webp", "Orange room with a wooden door"],
+    ["assets/images/rooms/Room_Orange_03.webp", "White bedding and rust-coloured pillows"],
+    ["assets/images/rooms/Room_Orange_04.webp", "Bedside lamp beside the orange headboard"],
+    ["assets/images/rooms/Room_Orange_05.webp", "Wardrobe and dressing mirror"],
+    ["assets/images/rooms/Room__Green_01.webp", "Green room with matching sofa"],
+    ["assets/images/rooms/Room__Green_02.webp", "White bed linen and green wall panels"],
+    ["assets/images/rooms/Room__Green_03.webp", "Bedroom viewed from beside the wardrobe"],
+    ["assets/images/rooms/Room__Green_04.webp", "Bed with a green runner"],
+  ]),
+  galleryGroup("Reception", [
+    ["assets/images/reception/Reception_1.webp", "Stone reception desk and waiting area"],
+    ["assets/images/reception/Reception_2.webp", "Seating beside the front desk"],
+    ["assets/images/reception/Reception_3.webp", "Reception desk beneath the hotel sign"],
+    ["assets/images/reception/Reception_4.webp", "Reception lounge with a brown sofa"],
+    ["assets/images/reception/Reception_5.webp", "Round tables beside the sofa"],
+    ["assets/images/reception/Reception_6.webp", "Wall art above the reception seating"],
+  ]),
+  galleryGroup("Sitting areas", [
+    ["assets/images/diningHall/DiningHall_01.webp", "Sofas and a coffee table"],
+    ["assets/images/diningHall/DiningHall_02 (1).webp", "Hall with framed artwork"],
+    ["assets/images/diningHall/DiningHall_03.webp", "Sitting area with a television"],
+    ["assets/images/diningHall/DiningHall_04.webp", "Hallway with warm lighting"],
+    ["assets/images/diningHall/DiningHall_05.webp", "Sofas facing a television"],
+  ]),
+  galleryGroup("Kitchen", [
+    ["assets/images/kitchen/06_Modern_Kitchen.webp", "Stovetop and illuminated counter"],
+    ["assets/images/kitchen/Kitchen_01.webp", "L-shaped kitchen and tiled floor"],
+    ["assets/images/kitchen/Kitchen_02.webp", "Kitchen with black upper cabinets"],
+  ]),
+  galleryGroup("Bathrooms", [
+    ["assets/images/bathroom/Bathroom_01.webp", "Toilet and tiled wall"],
+    ["assets/images/bathroom/Bathroom_Warm_01.webp", "Bathroom with a wall-mounted basin"],
+    ["assets/images/bathroom/Bathroom_White_01.webp", "White marble-patterned tiles and shower"],
+    ["assets/images/bathroom/Bathroom_White_02.webp", "White-tiled bathroom with a basin"],
+    ["assets/images/bathroom/Bathroom_warm_02.webp", "Warm-toned shower area"],
+  ]),
 ];
 
 export function canShowGalleryPhoto(photo: GalleryPhoto) {

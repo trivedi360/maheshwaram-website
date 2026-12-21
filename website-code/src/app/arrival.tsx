@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { StayPicker } from "./stay/stay-picker";
+import { stays } from "@/content/stays";
 import { hotel } from "@/content/site";
 import { SiteIcon } from "@/components/site-icon";
 import styles from "./homepage.module.css";
@@ -15,42 +17,75 @@ function nextDay(date: string) {
   return day.toISOString().slice(0, 10);
 }
 
-export function Arrival() {
+const stayNames = stays.map(stay => stay.title);
+
+type ArrivalProps = {
+  stay?: string;
+  onSelectStay?: (stay: string) => void;
+};
+
+export function Arrival({ stay, onSelectStay }: ArrivalProps = {}) {
   const [start, setStart] = useState("");
-  const [minimum, setMinimum] = useState("");
+  const [end, setEnd] = useState("");
+  const [selection, setSelection] = useState(stayNames[0]);
+  const selectedStay = stay ?? selection;
+
+  const planner = useRef<HTMLElement>(null);
+  const home = stay === undefined;
+
+  useEffect(() => {
+    const section = planner.current;
+    if (!home || !section || !window.IntersectionObserver) return;
+    // Reveal once so scrolling back to edit the form never hides its controls.
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      if (!section.matches(":focus-within")) section.setAttribute("data-entering", "");
+    });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [home]);
 
   return (
-    <section className={`dark-panel ${styles.arrival}`} aria-labelledby="arrival-title">
+    <section
+      ref={planner}
+      data-stay-planner=""
+      data-home-planner={home ? "" : undefined}
+      className={`dark-panel ${styles.arrival}`}
+      aria-labelledby="arrival-title"
+      onFocusCapture={event => event.currentTarget.removeAttribute("data-entering")}
+    >
       <form
         className={`site-container ${styles.planner}`}
-        onFocus={() => setMinimum(today())}
         onSubmit={(event) => {
           event.preventDefault();
           const form = event.currentTarget;
           const data = new FormData(form);
-          if (start < today()) {
-            setMinimum(today());
-            form.querySelector("input")?.focus();
+          if (start < today() || end <= start) {
+            form.querySelector<HTMLButtonElement>(start < today() ? "[data-checkin]" : "[data-checkout]")?.click();
             return;
           }
           const message = [
             `Hello ${hotel.name}, could you please confirm availability and rates?`,
+            `Accommodation: ${selectedStay}`,
             `Check-in: ${start}`,
-            `Check-out: ${data.get("departure")}`,
-            `Guests: ${data.get("guests")}`,
+            `Check-out: ${end}`,
+            `Adults: ${data.get("guests")}`,
+            `Children: ${data.get("children")}`,
           ].join("\n");
           window.open(`${hotel.whatsappUrl}?text=${encodeURIComponent(message)}`, "_self");
         }}
       >
         <h2 id="arrival-title" className="section-title">Plan your <em>arrival.</em></h2>
-        <label>Check-in
-          <input type="date" required min={minimum} value={start} onChange={e => setStart(e.target.value)} />
-        </label>
-        <label>Check-out
-          <input type="date" name="departure" required min={start ? nextDay(start) : minimum} />
-        </label>
-        <label>Guests
+        <StayPicker choices={stayNames} stay={selectedStay} onSelectStay={onSelectStay ?? setSelection}
+          start={start} end={end} today={today} nextDay={nextDay}
+          setStart={value => { setStart(value); if (end <= value) setEnd(""); }}
+          setEnd={setEnd} />
+        <label>Adults
           <input type="number" name="guests" min="1" required defaultValue="2" />
+        </label>
+        <label>Children
+          <input type="number" name="children" min="0" required defaultValue="0" />
         </label>
         <button type="submit" className="button-primary">Enquire on WhatsApp <SiteIcon name="arrow" /></button>
       </form>

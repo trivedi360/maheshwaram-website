@@ -25,6 +25,7 @@ const cormorant = localFont({
 });
 
 export const metadata: Metadata = {
+  icons: { icon: "/assets/logo/07_black_gold_square_badge.svg" },
   title: {
     default: `${hotel.name} | ${hotel.location}`,
     template: `%s | ${hotel.name}`,

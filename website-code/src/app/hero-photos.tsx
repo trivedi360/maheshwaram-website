@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { homepagePhotos, propertyPhotos } from "@/content/property-photos";
 import { PropertyPhoto } from "@/components/property-photo";
 import styles from "./homepage.module.css";
@@ -12,6 +12,7 @@ const scenes = [
 ];
 
 export function HeroPhotos() {
+  const frame = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
 
   const [paused, setPaused] = useState(false);
@@ -19,14 +20,19 @@ export function HeroPhotos() {
   useEffect(() => {
     if (paused) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const gallery = frame.current;
+    if (!gallery) return;
+    let visible = false;
+    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; });
+    observer.observe(gallery);
     const timer = window.setInterval(() => {
-      if (!document.hidden && !reduced.matches) setActive(i => (i + 1) % scenes.length);
-    }, 3000);
-    return () => window.clearInterval(timer);
+      if (visible && !document.hidden && !reduced.matches && !gallery.closest("[inert]")) setActive(i => (i + 1) % scenes.length);
+    }, 5500);
+    return () => { observer.disconnect(); window.clearInterval(timer); };
   }, [paused]);
 
   return (
-    <figure className={styles.heroVisual} aria-label="Hotel photographs">
+    <figure ref={frame} className={styles.heroVisual} aria-label="Hotel photographs">
       <div className={styles.stage}>
         {scenes.map(({ photo }, index) => (
           <div key={photo.src} className={styles.scene} aria-hidden={index !== active}>

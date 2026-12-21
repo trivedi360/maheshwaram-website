@@ -9,26 +9,20 @@ import {
   type FocusEvent,
   type KeyboardEvent,
 } from "react";
-import { hotel, sitePages } from "@/content/site";
+import { hotel, navigationPages } from "@/content/site";
+import { SiteIcon } from "./site-icon";
 import { LoadingLink } from "./loading-link";
 
 
 function HeaderContact({ compact = false }: { compact?: boolean }) {
   return (
     <a href={hotel.whatsappUrl} className="header-contact">
+      <SiteIcon name="chat" />
       <span>{compact ? "WhatsApp" : "Enquire on WhatsApp"}</span>
       <strong>+91 {hotel.whatsappNumber.slice(0, 5)} {hotel.whatsappNumber.slice(5)}</strong>
     </a>
   );
 }
-
-const headerPages = [
-  sitePages.home,
-  sitePages.stay,
-  sitePages.facilities,
-  sitePages.gallery,
-  sitePages.location,
-];
 
 function NavigationLinks({
   pathname,
@@ -39,7 +33,7 @@ function NavigationLinks({
 }) {
   return (
     <ul className="navigation-links">
-      {headerPages.map(({ href, label }) => {
+      {navigationPages.map(({ href, label }) => {
         const isCurrentPage = pathname === href;
 
         return (
